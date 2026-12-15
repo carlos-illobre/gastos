@@ -6,7 +6,7 @@
   columnas de la grilla). El detalle de un mes y la Configuración se abren encima y vuelven al Inicio.
   En la computadora, las opciones del menú (Abrir mi Google Sheet, Configuración, Salir) van en la
   cabecera, al lado del título.
-- **RNF-06** `[OK?]` En el **celular**, el menú va **abajo, con íconos** (Inicio, Planilla,
+- **RNF-06** `[OK]` En el **celular**, el menú va **abajo, con íconos** (Inicio, Planilla,
   Configuración, Salir), en lugar de opciones en la cabecera.
 - **RNF-03** `[OK]` Modo claro y oscuro, y la paleta de colores elegible, como la maqueta.
 - **RNF-04** `[OK]` Se reutiliza todo lo posible de Ferrebress (Constitución, art. 11).

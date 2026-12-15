@@ -18,7 +18,7 @@
   descuento, y se puede devolver a Vencidas un pago marcado como pagado por error.
 - **RF-HI-08** `[OK]` La grilla y los totales muestran **lo pagado** de cada cuenta (RF-PA-07); el detalle
   del mes muestra por separado el importe, el recargo y el descuento.
-- **RF-HI-09** `[OK?]` En la computadora, la grilla muestra **la mayor cantidad de columnas posible**
+- **RF-HI-09** `[OK]` En la computadora, la grilla muestra **la mayor cantidad de columnas posible**
   para desplazarse de costado lo menos posible (Q-47). Cómo se logra, en la maqueta:
   - columnas angostas, con el nombre de la cuenta en dos renglones;
   - el **panel del costado** (gráfico y mayores gastos) se puede **plegar** y deja una franja angosta
