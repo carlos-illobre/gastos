@@ -16,3 +16,6 @@
   al análisis.
 - **Tercera ronda.** El responsable aclaró que una pregunta que había cuestionado era válida: le
   interesaba saber si había una mejora detrás. Las respuestas cerraron casi todo el análisis.
+- **Cierre de requerimientos.** El responsable aceptó las propuestas pendientes y dio por cerrada la
+  etapa. Se escribieron los casos de uso con su cobertura, dependencias y olas en paralelo; al
+  escribirlos aparecieron casos borde que se preguntan antes de cerrarlos.

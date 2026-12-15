@@ -11,7 +11,7 @@
 - **RF-PA-03.1** `[OK]` Si llega ese día y la factura no está, la tarjeta muestra **«No llegó la
   factura»** destacada y la aplicación sigue buscando.
 - **RF-PA-03.2** `[OK]` La tarjeta muestra el **medio de pago recomendado**, un texto que el usuario
-  edita a mano. → Q-38
+  edita a mano. Es dato de la **cuenta**, como el nombre y el asunto.
 - **RF-PA-04** `[OK]` Cuando llega la factura, la tarjeta toma el **importe** y la **fecha de
   vencimiento** del correo (módulo CO).
 - **RF-PA-05** `[OK]` Un pendiente **pasa solo a Vencidas el día siguiente a su vencimiento** si no se

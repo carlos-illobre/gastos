@@ -12,6 +12,7 @@
 - **RF-HI-06** `[SI]` Al **tocar una fila** se abre el **detalle del mes**: cada pago con su estado, su
   monto, qué parte del total es y cuánto cambió contra el mes anterior.
 - **RF-HI-07** `[OK]` **El mes anterior se puede corregir durante los primeros 10 días del mes
-  siguiente**; después, los meses pasados son solo de lectura. → Q-39
+  siguiente**; después, los meses pasados son solo de lectura. Se corrigen el importe, el recargo y el
+  descuento, y se puede devolver a Vencidas un pago marcado como pagado por error.
 - **RF-HI-08** `[OK]` La grilla y los totales muestran **lo pagado** de cada cuenta (RF-PA-07); el detalle
   del mes muestra por separado el importe, el recargo y el descuento.
