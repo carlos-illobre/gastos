@@ -10,4 +10,5 @@
   el **nombre de la planilla** que usa la aplicación. **Solo se pueden usar planillas creadas por la
   aplicación** (Q-50; coincide con el permiso `drive.file` de ADR-0001): no se elige cualquier
   planilla del Drive. Debajo del nombre se listan las planillas de Gastos que hay en el Drive. Si el
-  nombre no es de ninguna: ver Q-51.
+  nombre no es de ninguna, **se crea una nueva** con ese nombre, vacía y con las mismas cuentas
+  (preguntando antes), y la anterior queda como está (Q-51).
