@@ -23,4 +23,7 @@
   especificado: tablero con alertas, medio recomendado y diálogo de pago con recargo y descuento;
   grilla con columnas editables, ocultas y Supermercado informativo; detalle del mes con importe,
   recargo, descuento y la corrección del mes anterior. Mientras se rehacía, el responsable pidió que
-  el panel del costado se pueda plegar para ver más columnas (RF-IN-05).
+  el panel del costado se pueda plegar para ver más columnas (RF-HI-09).
+- **Configuración y menú del celular.** El responsable pidió una pantalla de Configuración (el nombre
+  de la planilla), el menú abajo con íconos en el celular, y aclaró que el panel plegable era un medio:
+  lo que quiere es ver la mayor cantidad de columnas. Se agregó además una grilla más angosta.

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuración · Gastos · computadora</title>
+<!-- La tarea, en una línea: elegir con qué Google Sheet trabaja la aplicación. RF-DA-05 -->
+<script src="../../kit/theme.js"></script>
+<link rel="stylesheet" href="../../kit/kit.css">
+<link rel="stylesheet" href="../../fb.css">
+<link rel="stylesheet" href="../../gastos.css">
+<script src="../../fb.js"></script>
+<style>
+  .cfg { display: grid; gap: var(--s4); max-width: 640px; }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; background: var(--sunken); color: var(--text-2); font-weight: 600; font-size: 13px; }
+  .chip:hover { background: var(--brand-soft); color: var(--brand-text); }
+  .now { display: flex; align-items: center; gap: var(--s2); }
+  .acts { display: flex; gap: var(--s2); justify-content: flex-end; }
+</style>
+</head>
+<body data-screen="config" data-section="config" data-crumb="Inicio|home" data-title="Configuración">
+
+<template id="header-actions">
+  <button hidden data-dots-item data-icon="external-link" data-go="sheet">Abrir mi Google Sheet</button>
+  <button hidden data-dots-item data-icon="log-out" data-go="login">Salir (usuario@gmail.com)</button>
+</template>
+
+<main id="screen">
+  <div class="cfg">
+    <div class="card">
+      <div class="card-head"><h2 class="t-section">Planilla</h2></div>
+      <div class="card-body stack">
+        <p class="quiet">Los pagos, el historial y las cuentas se guardan en una Google Sheet de tu Drive. Poné el nombre de la que querés usar.</p>
+        <div class="field"><label for="sheet-name">Nombre de la planilla</label><input class="input" id="sheet-name" autocomplete="off"></div>
+        <div class="field"><label>Planillas de Gastos en tu Drive</label><div class="chips" id="known"></div></div>
+        <div class="now quiet"><i class="icon-s" data-icon="circle-check"></i><span>Ahora se usa «<b id="now"></b>»</span></div>
+        <div class="acts"><button class="btn btn-soft" data-go="home">Volver</button><button class="btn btn-primary" id="save">Guardar</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2 class="t-section">Tu cuenta</h2></div>
+      <div class="card-body stack">
+        <dl class="facts"><dt>Cuenta de Google</dt><dd>usuario@gmail.com</dd><dt>Permisos</dt><dd>Leer tu correo (las facturas) y tus planillas de Gastos</dd></dl>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="../../app.js"></script>
+<script src="../../kit/icons.js"></script>
+<script src="../../kit/frame.js"></script>
+<script src="../../config.js"></script>
+</body>
+</html>

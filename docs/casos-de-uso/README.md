@@ -9,13 +9,13 @@ los RNF aplican a todos los CU.
 
 | CU | Nombre | Requisitos | Depende de (dura) | Depende de (blanda) |
 |---|---|---|---|---|
-| [CU-01](CU-01-acceso-y-planilla.md) | Acceso y planilla de la cuenta | US-01 a 06, DA-01, DA-03 | — | — |
+| [CU-01](CU-01-acceso-y-planilla.md) | Acceso y planilla de la cuenta | US-01 a 06, DA-01, DA-03, DA-05 | — | — |
 | [CU-02](CU-02-cuentas.md) | Cuentas (columnas) | HI-02, HI-03, PA-03, PA-03.2 | CU-01 | — |
 | [CU-03](CU-03-tablero-del-mes.md) | Tablero del mes | PA-01, 02, 03.1, 05 a 10 | CU-02 | CU-04 |
 | [CU-04](CU-04-lectura-del-correo.md) | Lectura del correo | CO-01, CO-01.1, PA-04 | CU-01, CU-02 | — |
 | [CU-05](CU-05-lectores-de-facturas.md) | Lectores de facturas | CO-02, CO-03, CO-05 | CU-04 (contrato) | — |
 | [CU-06](CU-06-supermercado.md) | Supermercado | CO-04 | CU-05 (lector del resumen) | — |
-| [CU-07](CU-07-historial.md) | Historial y detalle del mes | HI-01, HI-04 a 08 | CU-02 | CU-03 |
+| [CU-07](CU-07-historial.md) | Historial y detalle del mes | HI-01, HI-04 a 10 | CU-02 | CU-03 |
 | [CU-08](CU-08-indicadores.md) | Indicadores | IN-01 a 04 | — | CU-07 |
 | [CU-09](CU-09-carga-inicial.md) | Carga inicial del historial | DA-04 | CU-01, CU-02 | — |
 

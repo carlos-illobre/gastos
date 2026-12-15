@@ -17,8 +17,9 @@
 
 <template id="header-actions">
   <span class="sync quiet" title="Cada cambio se guarda en la Google Sheet «Gastos» de tu cuenta"><i class="icon-s" data-icon="cloud-upload"></i>Guardado en tu Google Sheet</span>
-  <button hidden data-dots-item data-icon="external-link" onclick="Mock.toast('Se abre tu Google Sheet «Gastos» en otra pestaña', {icon: 'file-spreadsheet'})">Abrir mi Google Sheet</button>
-  <button hidden data-dots-item data-icon="log-out" onclick="Mock.go('login')">Salir (usuario@gmail.com)</button>
+  <button hidden data-dots-item data-icon="external-link" data-go="sheet">Abrir mi Google Sheet</button>
+  <button hidden data-dots-item data-icon="settings" data-go="config">Configuración</button>
+  <button hidden data-dots-item data-icon="log-out" data-go="login">Salir (usuario@gmail.com)</button>
 </template>
 
 <main id="screen">

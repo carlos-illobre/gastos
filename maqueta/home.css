@@ -69,3 +69,13 @@ body.phone .board { height: auto; }
 .side > * { min-width: 0; }
 .fb-bars .lbl { font-size: 10px; }
 .kb-card .r1 .pill { flex: none; height: auto; line-height: 16px; padding: 2px 8px; }
+/* Grilla compacta (RF-HI-09): nombres de columna en dos renglones, celdas angostas, para que entren
+   la mayor cantidad de columnas y haya poco desplazamiento horizontal. */
+.grid th, .grid td { padding: 8px 7px; }
+.grid thead th { white-space: normal; vertical-align: bottom; line-height: 14px; }
+.grid thead th:not(.fix-l):not(.fix-r) { text-align: right; }
+.col-h { max-width: 74px; text-align: right; justify-content: flex-end; align-items: flex-end; }
+.grid td.fix-l .quieter { display: block; font-size: 11px; line-height: 13px; }
+.grid thead th:not(.fix-l) { padding-left: 12px; }
+.col-h .icon-s:not([data-icon="info"]) { display: none; }
+.grid thead th .col-h { cursor: pointer; }

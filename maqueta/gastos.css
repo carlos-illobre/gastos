@@ -1,5 +1,4 @@
-/* Gastos tiene una sola pantalla (Inicio, con el detalle de un mes encima): sin menú lateral ni barra de abajo,
-   así la grilla tiene todo el ancho. */
+/* Gastos: sin menú lateral en la computadora, así la grilla tiene todo el ancho; las opciones van
+   arriba, al lado del título. En el celular, el menú de abajo con íconos. */
 .app, .app.is-collapsed { grid-template-columns: minmax(0, 1fr); }
 .app > .sidebar { display: none; }
-body.phone .ph-nav { display: none; }

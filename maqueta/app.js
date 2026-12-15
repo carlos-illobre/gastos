@@ -3,9 +3,23 @@
 window.MOCK_APP = {
   name: "Gastos", mark: "G",
   user: { name: "Usuario de prueba", role: "usuario@gmail.com", initials: "UP" },
-  menu: [{ id: "home", name: "Inicio", icon: "house", key: "I" }],
-  ready: ["home", "month", "login"]
+  /* En la computadora no hay menú lateral: estas opciones van arriba, al lado del título.
+     En el celular son el menú de abajo, con íconos. */
+  menu: [
+    { id: "home", name: "Inicio", icon: "house", key: "I" },
+    { id: "sheet", name: "Abrir mi Google Sheet", short: "Planilla", icon: "file-spreadsheet" },
+    { id: "config", name: "Configuración", icon: "settings", key: "C" },
+    { id: "login", name: "Salir", icon: "log-out" }
+  ],
+  ready: ["home", "month", "login", "config"]
 };
+/* «Planilla» no es una pantalla: abre la Google Sheet en otra pestaña */
+document.addEventListener("click", function (e) {
+  var g = e.target.closest && e.target.closest('[data-go="sheet"]');
+  if (!g) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  Mock.toast("Se abre tu Google Sheet «" + (localStorage.getItem("gm-sheet") || "Gastos") + "» en otra pestaña", { icon: "file-spreadsheet" });
+}, true);
 
 /* Las cuentas (columnas de la grilla): datos que valen para todos los meses (RF-PA-03, RF-PA-03.2) */
 window.ACCOUNTS = [

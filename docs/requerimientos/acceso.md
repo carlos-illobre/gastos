@@ -9,4 +9,4 @@
   la aplicación ni la aplicación fuera de la sesión de su dueño.
 - **RF-US-05** `[OK]` Que Google pida volver a entrar cada tanto (por ejemplo, cada 7 días mientras la
   aplicación de Google esté en modo prueba) es aceptable.
-- **RF-US-06** `[OK]` Se puede **salir** desde el menú «…» de la cabecera.
+- **RF-US-06** `[OK]` Se puede **salir** desde el menú (RNF-02, RNF-06).

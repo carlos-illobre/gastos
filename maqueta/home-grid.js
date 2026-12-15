@@ -43,7 +43,7 @@ window.HomeGrid = (function () {
       return '<div class="bar-item"><div class="row"><span class="t-row">' + k + '</span><span class="row" style="gap:8px"><span class="quieter">' + Math.round(tot[k] / all * 100) + ' %</span><span class="t-row num">' + Mock.money(tot[k]) + '</span></span></div><div class="bar"><b style="width:' + Math.round(tot[k] / tot[keys[0]] * 100) + '%"></b></div></div>';
     }).join("");
     var cur = months[months.length - 1], prev = cur.prev;
-    Mock.$("#vs").innerHTML = "Junio contra mayo " + G.delta(prev.t, prev.prev.t);
+    Mock.$("#vs").innerHTML = "Junio vs. mayo " + G.delta(prev.t, prev.prev.t);
   }
 
   function draw(months, bills, cols, hidden, range) {
@@ -91,7 +91,7 @@ window.HomeGrid = (function () {
     });
   }
 
-  /* ---- El panel de indicadores, colapsable (RF-IN-05) ---- */
+  /* ---- El panel de indicadores, colapsable (RF-HI-09) ---- */
   function setFold(on) {
     document.querySelector(".home").classList.toggle("is-folded", on);
     try { localStorage.setItem("gm-side-folded", on ? "1" : ""); } catch (e) {}
