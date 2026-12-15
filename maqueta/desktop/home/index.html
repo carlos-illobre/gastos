@@ -8,11 +8,13 @@
 <script src="../../kit/theme.js"></script>
 <link rel="stylesheet" href="../../kit/kit.css">
 <link rel="stylesheet" href="../../fb.css">
+<link rel="stylesheet" href="../../gastos.css">
 <script src="../../fb.js"></script>
 <style>
   .home { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--s5); align-items: start; }
   .home > * { min-width: 0; }
-  .main-col { display: grid; gap: var(--s4); }
+  .main-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+  #months { overflow-x: auto; max-width: 100%; }
   .board { height: 330px; }
   .kb-card .r1 { display: flex; align-items: baseline; gap: 6px; }
   .kb-card .r1 .t-row { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -39,6 +41,24 @@
   .bar > b { display: block; height: 100%; border-radius: 99px; background: var(--brand); }
   .side .card-head { display: flex; align-items: center; gap: var(--s2); }
   .side .card-head .t-section { margin-right: auto; }
+  .grid { font-size: 13px; }
+  .grid th, .grid td { white-space: nowrap; padding-left: 10px; padding-right: 10px; }
+  .grid td.c { text-align: right; }
+  .grid td.c.is-top { font-weight: 700; color: var(--ink); }
+  .grid td.c.is-pend { color: var(--text-3); font-style: italic; }
+  .grid td.none { text-align: right; color: var(--text-3); }
+  .grid .fix-l, .grid .fix-r { position: sticky; z-index: 1; background: var(--surface); }
+  .grid .fix-l { left: 0; box-shadow: 1px 0 0 var(--rule); }
+  .grid .fix-r { right: 0; box-shadow: -1px 0 0 var(--rule); }
+  .grid tr.is-cur td { background: var(--brand-soft); }
+  .grid tr.is-cur .fix-l, .grid tr.is-cur .fix-r { background: color-mix(in srgb, var(--brand-soft) 100%, var(--surface)); }
+  .grid tbody tr:hover td { background: var(--surface-hover); }
+  .grid-foot { display: flex; gap: var(--s4); padding: var(--s2) var(--s5) var(--s4); }
+  .grid td { padding-top: 10px; padding-bottom: 10px; }
+  .col-h { display: inline-flex; align-items: center; gap: 2px; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; padding: 4px 6px; margin: -4px -6px; border-radius: 8px; }
+  .col-h:hover { background: var(--brand-soft); color: var(--brand-text); }
+  .col-h .icon-s { width: 12px; height: 12px; opacity: .7; }
+  .grid .add-c { width: 44px; }
 </style>
 </head>
 <body data-screen="home" data-title="Julio 2026">
@@ -47,6 +67,7 @@
   <button class="btn btn-primary" id="add" data-key="N"><i class="icon-s" data-icon="plus"></i>Cargar gasto</button>
   <button hidden data-dots-item data-icon="file-spreadsheet" onclick="Mock.toast('Se bajó el historial en Excel', {ok: true})">Bajar en Excel</button>
   <button hidden data-dots-item data-icon="upload" onclick="Mock.toast('Elegí tu planilla para importar')">Importar mi planilla</button>
+  <button hidden data-dots-item data-icon="log-out" onclick="Mock.go('login')">Salir (usuario@gmail.com)</button>
 </template>
 
 <main id="screen">
@@ -55,8 +76,9 @@
       <div class="board" id="board"></div>
 
       <div class="card months">
-        <div class="card-head"><h2 class="t-section">Historial por mes</h2><span class="quiet">Tocá un mes para ver el detalle</span></div>
+        <div class="card-head"><h2 class="t-section">Historial por mes</h2><span class="quiet">Como tu planilla · tocá un mes para ver el detalle</span></div>
         <div class="table-wrap" id="months"></div>
+        <div class="grid-foot quieter"><span><b>Negrita</b>: el gasto más grande del mes</span><span><i>Cursiva gris</i>: todavía sin pagar</span><span>Tocá el nombre de una columna para renombrarla, moverla o quitarla</span></div>
       </div>
     </div>
 

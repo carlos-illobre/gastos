@@ -37,27 +37,64 @@
     b.st = to; b.paid = to === "paid" ? TODAY : null; if (to === "paid") b.est = false;
     done(true);
     var txt = to === "paid" ? b.n + " quedó pagada · " + Mock.money(b.amt) : to === "late" ? b.n + " pasó a vencidas" : b.n + " volvió a pendientes";
-    Mock.toast(txt, { ok: to === "paid", undo: function () { b.st = from; b.paid = paid; board.render(); refresh(); } });
-    refresh();
+    Mock.toast(txt, { ok: to === "paid", undo: function () { b.st = from; b.paid = paid; board.render(); refresh(); moved(); } });
+    refresh(); moved();
   }
-  var board;
+  var board, moved = function () {};
+  var COLS_G = null, LBL = {};
+
+  /* Las columnas de la grilla: agregar, renombrar, mover y quitar (lo pagado antes no se borra) */
+  function colMenu(btn) {
+    var k = btn.dataset.col, i = COLS_G.indexOf(k);
+    Mock.menu(btn, [
+      { icon: "pencil", label: "Renombrar", onClick: function () { nameDialog({ title: "Renombrar la columna", value: LBL[k] || k, ok: "Renombrar", done: function (v) { var old = LBL[k]; LBL[k] = v; moved(); Mock.toast("Ahora se llama «" + Mock.esc(v) + "»", { ok: true, undo: function () { LBL[k] = old; moved(); } }); } }); } },
+      { icon: "arrow-left", label: "Mover a la izquierda", disabled: i === 0, onClick: function () { COLS_G.splice(i - 1, 0, COLS_G.splice(i, 1)[0]); moved(); } },
+      { icon: "arrow-right", label: "Mover a la derecha", disabled: i === COLS_G.length - 1, onClick: function () { COLS_G.splice(i + 1, 0, COLS_G.splice(i, 1)[0]); moved(); } },
+      "sep",
+      { icon: "trash-2", label: "Quitar la columna", sub: "Deja de aparecer en los meses que vienen; lo ya pagado queda en el total", danger: true, onClick: function () { COLS_G.splice(i, 1); moved(); Mock.toast("Se quitó «" + Mock.esc(LBL[k] || k) + "»", { undo: function () { COLS_G.splice(i, 0, k); moved(); } }); } }
+    ]);
+  }
+  function nameDialog(o) {
+    var d = (Mock.phone ? Mock.sheet : Mock.dialog)({ title: o.title, icon: "rows-3",
+      body: '<div class="stack"><div class="field"><label>Nombre</label><input class="input" id="col-name" value="' + Mock.esc(o.value || "") + '" placeholder="Por ejemplo, Gimnasio"></div>' + (o.extra || "") + "</div>",
+      foot: '<button class="btn btn-plain" data-close>Volver</button><span class="spacer"></span><button class="btn btn-primary" id="col-ok">' + o.ok + "</button>" });
+    var inp = Mock.$("#col-name", d.el); setTimeout(function () { inp.focus(); inp.select(); }, 50);
+    Mock.$("#col-ok", d.el).addEventListener("click", function () { var v = inp.value.trim(); if (!v) { inp.classList.add("is-invalid"); return; } d.close("ok"); o.done(v, d.el); });
+  }
+  function addCol() {
+    nameDialog({ title: "Agregar una columna", ok: "Agregar",
+      extra: '<div class="g2 keep"><div class="field"><label>Monto de julio</label><div class="input-group"><span class="affix">$</span><input class="input num" id="col-amt" placeholder="Opcional"></div></div><div class="field"><label>Vence el día</label><input class="input num" id="col-due" placeholder="Opcional"></div></div><span class="quiet">Si tiene monto, aparece en el tablero como pendiente.</span>',
+      done: function (v) {
+        if (COLS_G.indexOf(v) < 0) COLS_G.push(v);
+        BILLS[v] = BILLS[v] || { icon: "receipt", kind: "Nueva", due: 30 };
+        bills.push({ n: v, amt: 25000, st: "pend" }); CUR.v[v] = 25000; CUR.t += 25000;
+        board.render(); moved(); refresh();
+        Mock.toast("Se agregó la columna «" + Mock.esc(v) + "»", { ok: true });
+      } });
+  }
 
   function delta(now, prev) { return prev ? G.delta(now, prev) : '<span class="quieter">—</span>'; }
 
+  /* Como la planilla: una fila por mes y una columna por cuenta; Mes y Total quedan fijos al desplazar */
   function monthsTable() {
-    var rows = MONTHS.slice().reverse();
-    if (Mock.phone) {
-      return '<div class="list">' + rows.map(function (x) {
-        return '<button class="item" data-go="month" data-m="' + x.id + '"><span class="main"><span class="t-row">' + x.name + (x.cur ? " · en curso" : "") + '</span><span class="quiet">' + x.n + " cuentas · la mayor, " + x.top + '</span></span><span class="end"><span class="t-row num">' + Mock.money(x.t) + "</span>" + delta(x.t, x.prev && x.prev.t) + "</span></button>";
-      }).join("") + "</div>";
+    var rows = MONTHS.slice().reverse(), tot = {};
+    MONTHS.forEach(function (x) { Object.keys(x.v).forEach(function (k) { tot[k] = (tot[k] || 0) + x.v[k]; }); });
+    if (!COLS_G) COLS_G = Object.keys(tot).sort(function (a, b) { return tot[b] - tot[a]; });
+    var cols = COLS_G;
+    var paid = {}; bills.forEach(function (b) { paid[b.n] = b.st === "paid"; });
+    function cell(x, k) {
+      var v = x.v[k];
+      if (!v) return '<td class="none">—</td>';
+      var pend = x.cur && !paid[k], big = k === x.top;
+      return '<td class="c num' + (pend ? " is-pend" : "") + (big ? " is-top" : "") + '"' + (pend ? ' title="Todavía sin pagar"' : "") + ">" + Mock.thousands(Math.round(v)) + "</td>";
     }
-    return '<table class="table"><thead><tr><th>Mes</th><th class="r">Total</th><th class="r">Contra el anterior</th><th class="r">Cuentas</th><th>La más grande</th><th></th></tr></thead><tbody>' +
+    return '<table class="table grid"><thead><tr><th class="fix-l">Mes</th>' +
+      cols.map(function (k) { return '<th class="r"><button class="col-h" data-col="' + Mock.esc(k) + '">' + Mock.esc(LBL[k] || k) + Mock.icon("chevron-down", "icon-s") + "</button></th>"; }).join("") +
+      '<th class="add-c"><button class="btn btn-soft btn-icon sm" id="add-col" aria-label="Agregar una columna" title="Agregar una columna"><i class="icon-s" data-icon="plus"></i></button></th><th class="r fix-r">Total</th></tr></thead><tbody>' +
       rows.map(function (x) {
-        var paidTxt = x.cur ? '<span class="pill brand">En curso</span>' : '<span class="quiet">' + x.n + " pagadas</span>";
-        return '<tr data-go="month" data-m="' + x.id + '" class="' + (x.cur ? "is-cur" : "") + '"><td><span class="t-row">' + x.name + "</span> " + "</td>" +
-          '<td class="r t-row num">' + Mock.money(x.t) + '</td><td class="r">' + delta(x.t, x.prev && x.prev.t) + '</td><td class="r">' + paidTxt + "</td>" +
-          '<td><span class="who-in"><span class="thumb sm"><i class="icon-s" data-icon="' + G.ICON(x.top) + '"></i></span><span>' + x.top + ' <span class="quiet num">' + Mock.money(x.v[x.top]) + "</span></span></span></td>" +
-          '<td class="r"><i class="icon-s" data-icon="chevron-right"></i></td></tr>';
+        return '<tr data-go="month" data-m="' + x.id + '" class="' + (x.cur ? "is-cur" : "") + '"><td class="fix-l"><span class="t-row">' + x.name + "</span>" + (x.cur ? '<br><span class="quieter">en curso</span>' : "") + "</td>" +
+          cols.map(function (k) { return cell(x, k); }).join("") + "<td></td>" +
+          '<td class="r fix-r"><span class="t-row num">' + Mock.money(x.t) + "</span><br>" + delta(x.t, x.prev && x.prev.t) + "</td></tr>";
       }).join("") + "</tbody></table>";
   }
 
@@ -97,8 +134,13 @@
       empty: function (c) { return Mock.icon(c.icon, "icon") + "<span>" + { pend: "No queda nada pendiente", late: "Nada vencido", paid: "Todavía no pagaste nada" }[c.id] + "</span>"; }
     });
     Mock.$("#months").innerHTML = monthsTable();
+    moved = function () { Mock.$("#months").innerHTML = monthsTable(); if (window.paintIcons) window.paintIcons(Mock.$("#months")); };
     chart(); top(); refresh();
     if (window.paintIcons) window.paintIcons(document);
+    Mock.$("#months").addEventListener("click", function (e) {
+      var h = e.target.closest("[data-col]"); if (h) { e.stopPropagation(); colMenu(h); return; }
+      if (e.target.closest("#add-col")) { e.stopPropagation(); addCol(); }
+    }, true);
     Mock.$("#range").addEventListener("click", function (e) { var b = e.target.closest("[data-r]"); if (!b) return; range = b.dataset.r; top(); });
     document.addEventListener("click", function (e) {
       var r = e.target.closest("[data-m]"); if (r) try { sessionStorage.setItem("gm-month", r.dataset.m); } catch (x) {}

@@ -1,0 +1,5 @@
+/* Gastos tiene una sola pantalla (Inicio, con el detalle de un mes encima): sin menú lateral ni barra de abajo,
+   así la grilla tiene todo el ancho. */
+.app, .app.is-collapsed { grid-template-columns: minmax(0, 1fr); }
+.app > .sidebar { display: none; }
+body.phone .ph-nav { display: none; }
