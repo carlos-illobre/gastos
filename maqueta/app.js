@@ -1,93 +1,74 @@
-/* Lo compartido por la computadora y el celular: menú, cuentas y el historial de la planilla. */
+/* Gastos: datos de prueba compartidos por la computadora y el celular.
+   Todos los montos son inventados (Constitución, art. 9.2). */
 window.MOCK_APP = {
   name: "Gastos", mark: "G",
   user: { name: "Usuario de prueba", role: "usuario@gmail.com", initials: "UP" },
-  menu: [
-    { id: "home", name: "Inicio", icon: "house", key: "I" },
-    { id: "bills", name: "Cuentas", icon: "receipt-text", key: "C" },
-    { id: "settings", name: "Ajustes", icon: "settings", key: "A" }
-  ],
+  menu: [{ id: "home", name: "Inicio", icon: "house", key: "I" }],
   ready: ["home", "month", "login"]
 };
 
-/* Las cuentas fijas: ícono, rubro y día de vencimiento */
-window.BILLS = {
-  "Mercado Pago": { icon: "wallet", kind: "Tarjeta", due: 28 },
-  "Ualá":         { icon: "credit-card", kind: "Tarjeta", due: 26 },
-  "IPlan":        { icon: "wifi", kind: "Internet", due: 8 },
-  "AySA":         { icon: "gauge", kind: "Agua", due: 16 },
-  "ABL":          { icon: "landmark", kind: "Impuesto", due: 22 },
-  "Netflix":      { icon: "monitor", kind: "Suscripción", due: 3, auto: true },
-  "Edesur":       { icon: "zap", kind: "Luz", due: 12 },
-  "OSDE":         { icon: "heart", kind: "Salud", due: 10, auto: true },
-  "Contador":     { icon: "calculator", kind: "Servicio", due: 10 },
-  "AFIP":         { icon: "scroll-text", kind: "Impuesto", due: 20 },
-  "Expensas":     { icon: "house", kind: "Vivienda", due: 18 },
-  "Metrogas":     { icon: "plug-zap", kind: "Gas", due: 24 },
-  "Personal":     { icon: "smartphone", kind: "Celular", due: 17 },
-  "UADE":         { icon: "book-open", kind: "Educación", due: 28 },
-  "Claude":       { icon: "sparkles", kind: "Suscripción", due: 5, auto: true }
-};
-
-/* El historial de enero a junio: montos inventados (datos de prueba, Constitución art. 9.2) */
-window.HISTORY = [
-  { m: "Ene", name: "Enero", v: { "Mercado Pago": 49500.00, "Ualá": 85300.00, "AySA": 3830.00, "ABL": 3340.00, "Netflix": 773.48, "Edesur": 970.00, "OSDE": 30100.00, "Contador": 8200.00, "AFIP": 23300.00, "Expensas": 38300.00, "Metrogas": 335.73 } },
-  { m: "Feb", name: "Febrero", v: { "Mercado Pago": 34500.00, "Ualá": 106000.00, "IPlan": 6600.00, "AySA": 2750.00, "ABL": 3970.00, "Netflix": 810.00, "Edesur": 1330.00, "OSDE": 40600.00, "Contador": 7600.00, "AFIP": 20400.00, "Expensas": 36300.00, "Metrogas": 540.95 } },
-  { m: "Mar", name: "Marzo", v: { "Ualá": 94100.00, "AySA": 2790.00, "Netflix": 960.00, "Edesur": 1060.00, "Contador": 14400.00, "Metrogas": 364.82, "Personal": 8300.00, "Supermercado": 133200.00 } },
-  { m: "Abr", name: "Abril", v: { "Mercado Pago": 69400.00, "Ualá": 204600.00, "IPlan": 4140.00, "AySA": 2620.00, "ABL": 4220.00, "Netflix": 1370.00, "Edesur": 1210.00, "OSDE": 46700.00, "Contador": 12800.00, "AFIP": 15500.00, "Expensas": 42100.00, "Metrogas": 444.82, "Personal": 28000.00, "UADE": 52400.00 } },
-  { m: "May", name: "Mayo", v: { "Mercado Pago": 118700.00, "Ualá": 224200.00, "IPlan": 6800.00, "AySA": 3990.00, "ABL": 4720.00, "Netflix": 1580.00, "Edesur": 1230.00, "OSDE": 46500.00, "Contador": 14000.00, "Expensas": 52900.00, "Metrogas": 375.66, "Personal": 25400.00, "Claude": 3120.00 } },
-  { m: "Jun", name: "Junio", v: { "Mercado Pago": 166100.00, "Ualá": 175300.00, "IPlan": 6800.00, "AySA": 3140.00, "ABL": 7500.00, "Netflix": 1070.00, "Edesur": 1690.00, "OSDE": 50100.00, "Contador": 14600.00, "Expensas": 75300.00, "Metrogas": 458.11, "Personal": 16700.00, "UADE": 5900.00, "Claude": 3230.00 } }
+/* Las cuentas (columnas de la grilla): datos que valen para todos los meses (RF-PA-03, RF-PA-03.2) */
+window.ACCOUNTS = [
+  { n: "Ualá", icon: "credit-card", kind: "Tarjeta de crédito", subject: "Tu resumen de Ualá está listo", from: 20, pay: "Débito automático" },
+  { n: "Mercado Pago", icon: "wallet", kind: "Tarjeta de crédito", subject: "Ya está disponible tu resumen", from: 22, pay: "Dinero en cuenta de Mercado Pago" },
+  { n: "Expensas", icon: "house", kind: "Vivienda", subject: "Liquidación de expensas", from: 5, pay: "Transferencia" },
+  { n: "OSDE", icon: "heart", kind: "Salud", subject: "Tu factura OSDE", from: 2, pay: "Débito automático" },
+  { n: "AFIP", icon: "scroll-text", kind: "Impuesto", subject: "Vencimiento monotributo", from: 5, pay: "Mercado Pago (10 % de descuento)" },
+  { n: "Personal", icon: "wifi", kind: "Internet por cable", subject: "Tu factura de Personal", from: 6, pay: "Tarjeta Ualá" },
+  { n: "Celular", icon: "smartphone", kind: "Claro", subject: "Claro - Tu factura está disponible", from: 6, pay: "Tarjeta Ualá" },
+  { n: "Contador", icon: "calculator", kind: "Servicio", subject: "Honorarios", from: 1, pay: "Transferencia" },
+  { n: "UADE", icon: "book-open", kind: "Educación", subject: "UADE - Aviso de cuota", from: 10, pay: "Transferencia" },
+  { n: "IPlan", icon: "wifi", kind: "Internet", subject: "IPLAN Factura electrónica", from: 3, pay: "Débito con 10 % de descuento" },
+  { n: "ABL", icon: "landmark", kind: "Impuesto", subject: "Boleta ABL", from: 8, pay: "Mercado Pago" },
+  { n: "AySA", icon: "gauge", kind: "Agua", subject: "AySA: tu factura digital", from: 4, pay: "Mercado Pago" },
+  { n: "Claude", icon: "sparkles", kind: "Suscripción", subject: "Your receipt from Anthropic", from: 1, pay: "Tarjeta Ualá" },
+  { n: "Edesur", icon: "zap", kind: "Luz", subject: "Edesur - Factura digital", from: 4, pay: "Mercado Pago" },
+  { n: "Netflix", icon: "monitor", kind: "Suscripción", subject: "Tu factura de Netflix", from: 1, pay: "Tarjeta Mercado Pago" },
+  { n: "Metrogas", icon: "plug-zap", kind: "Gas", subject: "Metrogas - Factura", from: 12, pay: "Mercado Pago" },
+  { n: "Supermercado", icon: "shopping-cart", kind: "De los resúmenes de las tarjetas", info: true }
 ];
+window.ACC = {}; ACCOUNTS.forEach(function (a) { ACC[a.n] = a; });
 
-/* Julio, el mes en curso (hoy, 14 de julio). paid: lo pagado; si no, se estima con junio */
+/* Doce meses: lo pagado de cada cuenta (importe + recargo − descuento). Supermercado es informativo. */
+window.HISTORY = [
+  { m: "Ago", name: "Agosto", y: 2025, v: { "Ualá": 79800, "Mercado Pago": 41200, "Expensas": 33900, "OSDE": 27600, "AFIP": 19800, "Personal": 7100, "Celular": 6200, "Contador": 7600, "IPlan": 5100, "ABL": 2900, "AySA": 2300, "Edesur": 880, "Netflix": 690, "Metrogas": 310, "Supermercado": 82400 } },
+  { m: "Sep", name: "Septiembre", y: 2025, v: { "Ualá": 88300, "Mercado Pago": 39700, "Expensas": 33900, "OSDE": 27600, "AFIP": 19800, "Personal": 7100, "Celular": 6400, "Contador": 7600, "IPlan": 5100, "ABL": 2900, "AySA": 2450, "Edesur": 910, "Netflix": 690, "Metrogas": 330, "Supermercado": 88100 } },
+  { m: "Oct", name: "Octubre", y: 2025, v: { "Ualá": 91200, "Mercado Pago": 52400, "Expensas": 35100, "OSDE": 29300, "AFIP": 19800, "Personal": 7400, "Celular": 6400, "Contador": 7600, "IPlan": 5600, "ABL": 3100, "AySA": 2450, "Edesur": 1020, "Netflix": 750, "Metrogas": 300, "Supermercado": 91700 } },
+  { m: "Nov", name: "Noviembre", y: 2025, v: { "Ualá": 97600, "Mercado Pago": 47300, "Expensas": 35100, "OSDE": 29300, "AFIP": 21500, "Personal": 7400, "Celular": 6700, "Contador": 8200, "IPlan": 5600, "ABL": 3100, "AySA": 2600, "Edesur": 1110, "Netflix": 750, "Metrogas": 290, "Supermercado": 94300 } },
+  { m: "Dic", name: "Diciembre", y: 2025, v: { "Ualá": 132400, "Mercado Pago": 68900, "Expensas": 37800, "OSDE": 29300, "AFIP": 21500, "Personal": 7400, "Celular": 6700, "Contador": 8200, "IPlan": 5600, "ABL": 3100, "AySA": 2600, "Edesur": 1340, "Netflix": 750, "Metrogas": 280, "Supermercado": 126800 } },
+  { m: "Ene", name: "Enero", y: 2026, v: { "Mercado Pago": 49500, "Ualá": 85300, "AySA": 3830, "ABL": 3340, "Netflix": 773, "Edesur": 970, "OSDE": 30100, "Contador": 8200, "AFIP": 23300, "Expensas": 38300, "Metrogas": 336, "Celular": 6900, "Supermercado": 97200 } },
+  { m: "Feb", name: "Febrero", y: 2026, v: { "Mercado Pago": 34500, "Ualá": 106000, "IPlan": 6600, "AySA": 2750, "ABL": 3970, "Netflix": 810, "Edesur": 1330, "OSDE": 40600, "Contador": 7600, "AFIP": 20400, "Expensas": 36300, "Metrogas": 541, "Celular": 7200, "Supermercado": 89900 } },
+  { m: "Mar", name: "Marzo", y: 2026, v: { "Ualá": 94100, "Mercado Pago": 51800, "AySA": 2790, "Netflix": 960, "Edesur": 1060, "Contador": 14400, "Metrogas": 365, "Personal": 8300, "OSDE": 41200, "Expensas": 39900, "Celular": 7200, "Supermercado": 104600 } },
+  { m: "Abr", name: "Abril", y: 2026, v: { "Mercado Pago": 69400, "Ualá": 204600, "IPlan": 4140, "AySA": 2620, "ABL": 4220, "Netflix": 1370, "Edesur": 1210, "OSDE": 46900, "Contador": 14400, "AFIP": 20400, "Expensas": 44900, "Metrogas": 410, "Personal": 22100, "UADE": 52300, "Celular": 7900, "Supermercado": 118200 } },
+  { m: "May", name: "Mayo", y: 2026, v: { "Mercado Pago": 118700, "Ualá": 224200, "IPlan": 6800, "AySA": 3990, "ABL": 4720, "Netflix": 1580, "Edesur": 1230, "OSDE": 46100, "Contador": 14400, "Expensas": 59800, "Metrogas": 320, "Personal": 30100, "Claude": 3400, "Celular": 8300, "Supermercado": 121900 } },
+  { m: "Jun", name: "Junio", y: 2026, v: { "Mercado Pago": 166100, "Ualá": 175300, "IPlan": 6800, "AySA": 3140, "ABL": 7500, "Netflix": 1070, "Edesur": 1690, "OSDE": 51900, "Contador": 11400, "Expensas": 49600, "Personal": 14100, "UADE": 7200, "Claude": 3500, "Celular": 8800, "Supermercado": 116400 } }
+];
+/* Recargos y descuentos de algunos pagos de junio, para el detalle del mes */
+window.JUNE_EXTRA = { "Edesur": { rec: 140 }, "IPlan": { desc: 750 }, "Expensas": { rec: 1900 } };
+
+/* Julio, el mes en curso: hoy es el 14. amt 0 = todavía no llegó la factura */
 window.TODAY = 14;
 window.JULY = [
-  { n: "Netflix", amt: 1340.00, paid: 3 },
-  { n: "Claude", amt: 3720.00, paid: 5 },
-  { n: "IPlan", amt: 6600.00, paid: 7 },
-  { n: "OSDE", amt: 46500.00, paid: 10 },
-  { n: "Contador", amt: 11400.00, paid: 10 },
-  { n: "Edesur", amt: 1910.00 },
-  { n: "AySA", amt: 2540.00 },
-  { n: "Personal", amt: 15100.00 },
-  { n: "Expensas", amt: 50200.00 },
-  { n: "AFIP", amt: 12400.00 },
-  { n: "ABL", amt: 5000.00 },
-  { n: "Metrogas", amt: 551.61, est: true },
-  { n: "Ualá", amt: 137300.00, est: true },
-  { n: "Mercado Pago", amt: 120300.00, est: true },
-  { n: "UADE", amt: 7400.00 }
+  { n: "Netflix", amt: 1340, due: 3, paid: 2 },
+  { n: "Claude", amt: 3720, due: 5, paid: 5 },
+  { n: "IPlan", amt: 7400, due: 8, paid: 7, desc: 740 },
+  { n: "OSDE", amt: 52900, due: 10, paid: 10 },
+  { n: "Contador", amt: 11400, due: 10, paid: 9 },
+  { n: "Metrogas", amt: 520, due: 24, prev: "junio" },
+  { n: "Edesur", amt: 1910, due: 12 },
+  { n: "AySA", amt: 3260, due: 16, fresh: true },
+  { n: "Personal", amt: 15100, due: 17 },
+  { n: "Expensas", amt: 50200, due: 18, fresh: true },
+  { n: "AFIP", amt: 21500, due: 20 },
+  { n: "Celular", amt: 9100, due: 21, fresh: true },
+  { n: "ABL", amt: 7500, due: 22 },
+  { n: "UADE", amt: 0 },
+  { n: "Ualá", amt: 0 },
+  { n: "Mercado Pago", amt: 0 }
 ];
 
 window.G = {
-  sum: function (o) { return Object.keys(o).reduce(function (a, k) { return a + o[k]; }, 0); },
-  state: function (b) {
-    if (b.paid) return "paid";
-    var d = BILLS[b.n].due - TODAY;
-    if (d < 0) return "late";
-    if (d <= 7) return "soon";
-    return "todo";
-  },
-  STATES: {
-    late: ["error", "circle-alert", "Vencida"],
-    soon: ["urgent", "clock", "Vence pronto"],
-    todo: ["", "", "Pendiente"],
-    paid: ["success", "circle-check", "Pagada"]
-  },
-  dueText: function (b) {
-    var due = BILLS[b.n].due, d = due - TODAY;
-    if (b.paid) return "Pagada el " + b.paid + "/7";
-    if (d < 0) return "Venció el " + due + "/7";
-    if (d === 0) return "Vence hoy";
-    if (d === 1) return "Vence mañana";
-    return "Vence el " + due + "/7 · en " + d + " días";
-  },
-  dueCell: function (b) {
-    var due = BILLS[b.n].due, d = due - TODAY, sub;
-    if (b.paid) return '<span class="t-row" style="display:block">' + b.paid + '/7</span><span class="quieter">pagada</span>';
-    sub = d < 0 ? "hace " + (-d) + (d === -1 ? " día" : " días") : d === 0 ? "hoy" : d === 1 ? "mañana" : "en " + d + " días";
-    return '<span class="t-row" style="display:block">' + due + '/7</span><span class="quieter">' + sub + "</span>";
-  },
+  sum: function (o) { return Object.keys(o).reduce(function (a, k) { return ACC[k] && ACC[k].info ? a : a + o[k]; }, 0); },
   pct: function (now, prev) { return prev ? Math.round((now - prev) / prev * 100) : null; },
   delta: function (now, prev) {
     var p = G.pct(now, prev);
@@ -95,20 +76,21 @@ window.G = {
     if (p === 0) return '<span class="quieter">Igual</span>';
     var up = p > 0;
     return '<span class="delta ' + (up ? "up" : "down") + '">' + Mock.icon(up ? "trending-up" : "trending-down", "icon-s") + (up ? "+" : "") + p + " %</span>";
-  }
+  },
+  paidOf: function (b) { return b.amt + (b.rec || 0) - (b.desc || 0); },
+  ICON: function (n) { return (ACC[n] || { icon: "receipt" }).icon; }
 };
 
-/* Los meses como filas: enero a junio de la planilla y julio, el mes en curso */
-G.months = function () {
-  var jul = {}; JULY.forEach(function (b) { jul[b.n] = b.amt; });
-  var all = HISTORY.map(function (h, i) { return { id: i, m: h.m, name: h.name, v: h.v }; })
-    .concat([{ id: 6, m: "Jul", name: "Julio", v: jul, cur: true }]);
+/* Los meses como filas: agosto a junio guardados y julio, el mes en curso */
+G.months = function (july) {
+  var jul = {}; (july || JULY).forEach(function (b) { if (!b.prev && b.amt) jul[b.n] = b.paid ? G.paidOf(b) : b.amt; });
+  jul.Supermercado = 58300;
+  var all = HISTORY.map(function (h, i) { return { id: i, m: h.m, name: h.name, y: h.y, v: h.v }; })
+    .concat([{ id: HISTORY.length, m: "Jul", name: "Julio", y: 2026, v: jul, cur: true }]);
   all.forEach(function (x, i) {
     x.t = G.sum(x.v);
-    x.n = Object.keys(x.v).length;
     x.prev = i ? all[i - 1] : null;
-    x.top = Object.keys(x.v).sort(function (a, b) { return x.v[b] - x.v[a]; })[0];
+    x.top = Object.keys(x.v).filter(function (k) { return !ACC[k].info; }).sort(function (a, b) { return x.v[b] - x.v[a]; })[0];
   });
   return all;
 };
-G.ICON = function (n) { return (BILLS[n] || { icon: "shopping-cart" }).icon; };

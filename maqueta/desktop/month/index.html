@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../../gastos.css">
 <script src="../../fb.js"></script>
 <style>
-  .top { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s3); margin-bottom: var(--s4); }
+  .top { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: var(--s3); margin-bottom: var(--s4); }
   .top .card-body { display: grid; gap: 4px; align-content: start; height: 100%; }
   .kv { font: 600 24px/30px var(--font-display); color: var(--ink); }
   .detail { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--s5); align-items: start; }
@@ -26,14 +26,18 @@
   .moves { display: grid; gap: var(--s3); }
   .mv { display: flex; align-items: center; gap: var(--s3); }
   .mv .grow { flex: 1; min-width: 0; }
+  .extra { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 6px var(--s3); align-items: baseline; }
+  td.is-rec { color: var(--urgent-text); }
+  td.is-desc { color: var(--success-text); }
+  #fix { margin-bottom: var(--s4); }
   .sync { display: inline-flex; align-items: center; gap: 6px; margin-right: var(--s2); }
   .sync .icon-s { color: var(--success-text); }
 </style>
 </head>
 <body data-screen="month" data-section="home" data-crumb="Inicio|home" data-title="Junio 2026">
 <script>
-  (function () { var m = (location.search.match(/[?&]m=(\d)/) || [])[1]; try { m = m || sessionStorage.getItem("gm-month"); } catch (e) {}
-    var n = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio"][+(m || 5)] || "Junio"; document.body.setAttribute("data-title", n + " 2026"); })();
+  (function () { var m = (location.search.match(/[?&]m=(\d+)/) || [])[1]; try { m = m || sessionStorage.getItem("gm-month"); } catch (e) {}
+    var n = ["Agosto 2025", "Septiembre 2025", "Octubre 2025", "Noviembre 2025", "Diciembre 2025", "Enero 2026", "Febrero 2026", "Marzo 2026", "Abril 2026", "Mayo 2026", "Junio 2026", "Julio 2026"][+(m || 10)] || "Junio 2026"; document.body.setAttribute("data-title", n); })();
 </script>
 
 <template id="header-actions">
@@ -45,7 +49,7 @@
 <main id="screen">
   <div class="top">
     <div class="card"><div class="card-body">
-      <span class="hero-label">Total del mes</span>
+      <span class="hero-label" id="total-l">Total pagado</span>
       <span class="hero-n num" id="total"></span>
       <span id="vs"></span>
     </div></div>
@@ -54,10 +58,20 @@
       <span class="kv" id="top-n"></span>
       <span class="quiet num" id="top-v"></span>
     </div></div>
+    <div class="card"><div class="card-body">
+      <span class="hero-label">Recargos y descuentos</span>
+      <div class="extra" id="extra"></div>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <span class="hero-label">Supermercado</span>
+      <span class="kv num" id="super"></span>
+      <span class="quieter">Informativo: sale de los resúmenes de las tarjetas, no se suma</span>
+    </div></div>
   </div>
+  <div class="notice info" id="fix" hidden><i class="icon" data-icon="pencil"></i><span>Hasta el 10 de julio podés corregir junio: tocá el lápiz de una cuenta para cambiar el importe, el recargo o el descuento, o para volverla a Vencidas.</span></div>
   <div class="detail">
     <div class="card">
-      <div class="card-head"><h2 class="t-section">Lo que se pagó</h2><span class="quiet" id="count"></span></div>
+      <div class="card-head"><h2 class="t-section">Cuenta por cuenta</h2><span class="quiet" id="count"></span></div>
       <div class="table-wrap" id="rows"></div>
     </div>
     <div class="card">

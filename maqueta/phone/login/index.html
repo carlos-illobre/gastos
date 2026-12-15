@@ -44,10 +44,10 @@
 <script src="../../kit/icons.js"></script>
 <script src="../../kit/phone-frame.js"></script>
 <script>
-  Mock.addState({ id: "case", label: "Caso", options: [["normal", "Normal"], ["first", "Primera vez"], ["denied", "Entró otra cuenta"]] });
+  Mock.addState({ id: "case", label: "Caso", options: [["normal", "Normal"], ["first", "Primera vez"], ["denied", "No diste permiso"]] });
   Mock.ready(function () {
-    if (Mock.param("case") === "first") Mock.$("#msg").innerHTML = '<div class="notice info inline"><i class="icon" data-icon="file-spreadsheet"></i><span class="grow">La primera vez, Google te pide permiso y se crea la planilla «Gastos» en tu Drive.</span></div>';
-    if (Mock.param("case") === "denied") Mock.$("#msg").innerHTML = '<div class="notice error inline"><i class="icon" data-icon="shield-x"></i><span class="grow">otra.cuenta@gmail.com no puede entrar. Probá con la tuya.</span></div>';
+    if (Mock.param("case") === "first") Mock.$("#msg").innerHTML = '<div class="notice info inline"><i class="icon" data-icon="file-spreadsheet"></i><span class="grow">La primera vez, Google te pide permiso para leer las facturas de tu correo y para crear la planilla «Gastos» en tu Drive.</span></div>';
+    if (Mock.param("case") === "denied") Mock.$("#msg").innerHTML = '<div class="notice error inline"><i class="icon" data-icon="shield-x"></i><span class="grow">Sin permiso para leer tu correo y tu planilla, la aplicación no puede funcionar. Entrá de nuevo y aceptá los permisos.</span></div>';
     if (window.paintIcons) window.paintIcons(document);
     Mock.$("#google").addEventListener("click", function () { var b = this; Mock.busy(b, 900, function () { Mock.go("home"); }); });
   });

@@ -19,3 +19,8 @@
 - **Cierre de requerimientos.** El responsable aceptó las propuestas pendientes y dio por cerrada la
   etapa. Se escribieron los casos de uso con su cobertura, dependencias y olas en paralelo; al
   escribirlos aparecieron casos borde que se preguntan antes de cerrarlos.
+- **Etapa UI/UX.** El responsable cerró los casos de uso (Q-46). Se rehízo la maqueta con todo lo
+  especificado: tablero con alertas, medio recomendado y diálogo de pago con recargo y descuento;
+  grilla con columnas editables, ocultas y Supermercado informativo; detalle del mes con importe,
+  recargo, descuento y la corrección del mes anterior. Mientras se rehacía, el responsable pidió que
+  el panel del costado se pueda plegar para ver más columnas (RF-IN-05).
