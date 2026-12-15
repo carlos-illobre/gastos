@@ -1,16 +1,17 @@
-# ADR-0001 — Los datos se guardan en una Google Sheet de la cuenta logueada
+# ADR-0001 — Los datos se guardan en una Google Sheet de cada cuenta
 
-- **Estado:** preliminar. Tipo de la decisión del responsable: **a confirmar (SI u OK)** (Q-01).
+- **Estado:** preliminar (OK). Requisitos: RF-DA-01, RF-DA-03, RF-US-03.
 - **Decisión del responsable:** los datos se guardan y se leen desde una Google Sheet asociada a la
-  cuenta de Gmail con la que se entra. No hay importación ni exportación a Excel.
+  cuenta de Gmail con la que se entra; cada cuenta tiene la suya. No hay importación ni exportación a
+  Excel. La planilla no se edita a mano.
 
 ## Consecuencias
 
 - **A favor:** sin servidor ni base de datos propios (costo cero); los datos son del usuario y se
   pueden ver en Google Sheets; el mismo inicio de sesión con Google da el acceso.
 - **En contra (Constitución, art. 5):**
-  - Si la planilla se edita a mano y se rompe su forma (se borra una columna, se escribe texto en un
-    monto), la aplicación tiene que detectarlo y avisar en lugar de fallar.
+  - La planilla no se edita a mano (RF-DA-03), pero el usuario puede hacerlo: la aplicación valida su
+    forma al leerla y avisa en lugar de fallar.
   - La API de Google Sheets tiene cuotas (por minuto) y demoras de cientos de milisegundos: se lee
     todo al entrar y se escribe cada cambio en segundo plano.
   - Sin conexión no se puede guardar: los cambios esperan y se mandan al volver la conexión.
@@ -23,4 +24,5 @@
 ## Forma de la planilla (propuesta)
 
 - Hoja **Pagos**: una fila por pago (mes, cuenta, monto, vencimiento, estado, fecha de pago).
-- Hoja **Cuentas**: las columnas de la grilla (nombre, orden, vence el día, activa).
+- Hoja **Cuentas**: las columnas de la grilla (nombre, orden, visible u oculta).
+- Ver ADR-0002 para los permisos de lectura del correo.

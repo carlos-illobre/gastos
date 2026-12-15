@@ -125,7 +125,8 @@ anteriores): esa historia queda en git y, a nivel proceso, en `proceso-sdd/`.
 ## Artículo 11 — Cuidado de la información
 
 11.1. Los datos son **finanzas personales**. Solo puede entrar la cuenta de Google autorizada del
-responsable; cualquier otra cuenta ve un aviso y no accede a nada.
+responsable; cualquier otra cuenta ve un aviso y no accede a nada. → Q-29 (cambio propuesto: cada
+cuenta de Google ve solo su propia planilla).
 11.1.1. Los datos se guardan y se leen **solo en una Google Sheet de la cuenta de Gmail con la que se
 entró** (ADR-0001). La aplicación no guarda copias de los datos en otro lugar ni importa o exporta
 archivos de Excel.

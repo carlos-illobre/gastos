@@ -29,34 +29,34 @@ window.BILLS = {
   "Claude":       { icon: "sparkles", kind: "Suscripción", due: 5, auto: true }
 };
 
-/* El historial: la planilla de enero a junio */
+/* El historial de enero a junio: montos inventados (datos de prueba, Constitución art. 11.2) */
 window.HISTORY = [
-  { m: "Ene", name: "Enero", v: { "Mercado Pago": 54310.06, "Ualá": 105427.61, "AySA": 3466.28, "ABL": 4379.95, "Netflix": 746.48, "Edesur": 1036.78, "OSDE": 39961.33, "Contador": 8000, "AFIP": 31347, "Expensas": 39242.75, "Metrogas": 441.05 } },
-  { m: "Feb", name: "Febrero", v: { "Mercado Pago": 44660.62, "Ualá": 109255.87, "IPlan": 5471.40, "AySA": 3466.28, "ABL": 4657.71, "Netflix": 746.48, "Edesur": 1036.78, "OSDE": 38288.48, "Contador": 8000, "AFIP": 15712.40, "Expensas": 48584.75, "Metrogas": 441.05 } },
-  { m: "Mar", name: "Marzo", v: { "Ualá": 105665.96, "AySA": 3466.28, "Netflix": 1216.29, "Edesur": 1173.54, "Contador": 12000, "Metrogas": 441.33, "Personal": 7846, "Supermercado": 121429 } },
-  { m: "Abr", name: "Abril", v: { "Mercado Pago": 73877.57, "Ualá": 196091.34, "IPlan": 5471.40, "AySA": 3466.28, "ABL": 5014.96, "Netflix": 1222.70, "Edesur": 1242.42, "OSDE": 51541, "Contador": 12000, "AFIP": 15712.40, "Expensas": 46951.75, "Metrogas": 374.21, "Personal": 24684, "UADE": 60686 } },
-  { m: "May", name: "Mayo", v: { "Mercado Pago": 112057.98, "Ualá": 217695.82, "IPlan": 5471.40, "AySA": 3466.28, "ABL": 5305.69, "Netflix": 1216.29, "Edesur": 1561.49, "OSDE": 48126.48, "Contador": 12000, "Expensas": 65340.75, "Metrogas": 372.50, "Personal": 34226.15, "Claude": 2797.75 } },
-  { m: "Jun", name: "Junio", v: { "Mercado Pago": 141819.18, "Ualá": 165651.90, "IPlan": 5471.40, "AySA": 3466.28, "ABL": 6646.11, "Netflix": 999, "Edesur": 1595.52, "OSDE": 50637.48, "Contador": 12000, "Expensas": 58942.75, "Metrogas": 458.24, "Personal": 15064.50, "UADE": 7766.25, "Claude": 2847.78 } }
+  { m: "Ene", name: "Enero", v: { "Mercado Pago": 49500.00, "Ualá": 85300.00, "AySA": 3830.00, "ABL": 3340.00, "Netflix": 773.48, "Edesur": 970.00, "OSDE": 30100.00, "Contador": 8200.00, "AFIP": 23300.00, "Expensas": 38300.00, "Metrogas": 335.73 } },
+  { m: "Feb", name: "Febrero", v: { "Mercado Pago": 34500.00, "Ualá": 106000.00, "IPlan": 6600.00, "AySA": 2750.00, "ABL": 3970.00, "Netflix": 810.00, "Edesur": 1330.00, "OSDE": 40600.00, "Contador": 7600.00, "AFIP": 20400.00, "Expensas": 36300.00, "Metrogas": 540.95 } },
+  { m: "Mar", name: "Marzo", v: { "Ualá": 94100.00, "AySA": 2790.00, "Netflix": 960.00, "Edesur": 1060.00, "Contador": 14400.00, "Metrogas": 364.82, "Personal": 8300.00, "Supermercado": 133200.00 } },
+  { m: "Abr", name: "Abril", v: { "Mercado Pago": 69400.00, "Ualá": 204600.00, "IPlan": 4140.00, "AySA": 2620.00, "ABL": 4220.00, "Netflix": 1370.00, "Edesur": 1210.00, "OSDE": 46700.00, "Contador": 12800.00, "AFIP": 15500.00, "Expensas": 42100.00, "Metrogas": 444.82, "Personal": 28000.00, "UADE": 52400.00 } },
+  { m: "May", name: "Mayo", v: { "Mercado Pago": 118700.00, "Ualá": 224200.00, "IPlan": 6800.00, "AySA": 3990.00, "ABL": 4720.00, "Netflix": 1580.00, "Edesur": 1230.00, "OSDE": 46500.00, "Contador": 14000.00, "Expensas": 52900.00, "Metrogas": 375.66, "Personal": 25400.00, "Claude": 3120.00 } },
+  { m: "Jun", name: "Junio", v: { "Mercado Pago": 166100.00, "Ualá": 175300.00, "IPlan": 6800.00, "AySA": 3140.00, "ABL": 7500.00, "Netflix": 1070.00, "Edesur": 1690.00, "OSDE": 50100.00, "Contador": 14600.00, "Expensas": 75300.00, "Metrogas": 458.11, "Personal": 16700.00, "UADE": 5900.00, "Claude": 3230.00 } }
 ];
 
 /* Julio, el mes en curso (hoy, 14 de julio). paid: lo pagado; si no, se estima con junio */
 window.TODAY = 14;
 window.JULY = [
-  { n: "Netflix", amt: 1216.29, paid: 3 },
-  { n: "Claude", amt: 2847.78, paid: 5 },
-  { n: "IPlan", amt: 5471.40, paid: 7 },
-  { n: "OSDE", amt: 52410, paid: 10 },
-  { n: "Contador", amt: 12000, paid: 10 },
-  { n: "Edesur", amt: 1712.30 },
-  { n: "AySA", amt: 3466.28 },
-  { n: "Personal", amt: 15230 },
-  { n: "Expensas", amt: 61300 },
-  { n: "AFIP", amt: 15712.40 },
-  { n: "ABL", amt: 6646.11 },
-  { n: "Metrogas", amt: 470.15, est: true },
-  { n: "Ualá", amt: 172480.55, est: true },
-  { n: "Mercado Pago", amt: 138905.40, est: true },
-  { n: "UADE", amt: 7766.25 }
+  { n: "Netflix", amt: 1340.00, paid: 3 },
+  { n: "Claude", amt: 3720.00, paid: 5 },
+  { n: "IPlan", amt: 6600.00, paid: 7 },
+  { n: "OSDE", amt: 46500.00, paid: 10 },
+  { n: "Contador", amt: 11400.00, paid: 10 },
+  { n: "Edesur", amt: 1910.00 },
+  { n: "AySA", amt: 2540.00 },
+  { n: "Personal", amt: 15100.00 },
+  { n: "Expensas", amt: 50200.00 },
+  { n: "AFIP", amt: 12400.00 },
+  { n: "ABL", amt: 5000.00 },
+  { n: "Metrogas", amt: 551.61, est: true },
+  { n: "Ualá", amt: 137300.00, est: true },
+  { n: "Mercado Pago", amt: 120300.00, est: true },
+  { n: "UADE", amt: 7400.00 }
 ];
 
 window.G = {

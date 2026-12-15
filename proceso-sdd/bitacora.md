@@ -6,3 +6,7 @@
 - **Paso a SDD.** El responsable pidió seguir SDD y que el agente pregunte como analista funcional.
   Se escribió la especificación con lo dicho hasta ahí (tipos propuestos, a confirmar) y una primera
   ronda de preguntas. La maqueta queda como borrador hasta cerrar el análisis.
+- **Primera ronda de respuestas.** El responsable respondió las 16 preguntas en un solo mensaje,
+  numeradas. Varias respuestas abrieron temas nuevos (leer el correo, recargos, alertas) y tres
+  contradijeron la propuesta del analista: se registraron con sus desventajas y se volvieron a
+  preguntar (art. 5). Lo que quedó sin responder de una pregunta volvió a la ronda siguiente (art. 4).
