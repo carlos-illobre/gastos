@@ -10,3 +10,7 @@
   numeradas. Varias respuestas abrieron temas nuevos (leer el correo, recargos, alertas) y tres
   contradijeron la propuesta del analista: se registraron con sus desventajas y se volvieron a
   preguntar (art. 5). Lo que quedó sin responder de una pregunta volvió a la ronda siguiente (art. 4).
+- **Segunda ronda.** El responsable pidió que la constitución tome del otro proyecto solo el proceso de
+  desarrollo, no sus reglas de negocio: se quitaron y se renumeró. También cuestionó dos preguntas
+  («¿para qué querés saber eso?»): el detalle que pedía el analista correspondía a la construcción, no
+  al análisis.

@@ -29,7 +29,7 @@ window.BILLS = {
   "Claude":       { icon: "sparkles", kind: "Suscripción", due: 5, auto: true }
 };
 
-/* El historial de enero a junio: montos inventados (datos de prueba, Constitución art. 11.2) */
+/* El historial de enero a junio: montos inventados (datos de prueba, Constitución art. 9.2) */
 window.HISTORY = [
   { m: "Ene", name: "Enero", v: { "Mercado Pago": 49500.00, "Ualá": 85300.00, "AySA": 3830.00, "ABL": 3340.00, "Netflix": 773.48, "Edesur": 970.00, "OSDE": 30100.00, "Contador": 8200.00, "AFIP": 23300.00, "Expensas": 38300.00, "Metrogas": 335.73 } },
   { m: "Feb", name: "Febrero", v: { "Mercado Pago": 34500.00, "Ualá": 106000.00, "IPlan": 6600.00, "AySA": 2750.00, "ABL": 3970.00, "Netflix": 810.00, "Edesur": 1330.00, "OSDE": 40600.00, "Contador": 7600.00, "AFIP": 20400.00, "Expensas": 36300.00, "Metrogas": 540.95 } },

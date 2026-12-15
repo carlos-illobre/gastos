@@ -5,8 +5,9 @@
 > proyecto debe leerla antes de empezar. Solo se modifica con aprobación explícita del responsable
 > del proyecto, mediante un branch propio.
 >
-> Adaptada de la constitución de Ferrebress (`carlos-illobre/ferreteria`, `docs/constitucion.md`).
-> Gastos es una aplicación **personal**: un solo usuario, que también es el responsable del proyecto.
+> Adaptada de la constitución de Ferrebress (`carlos-illobre/ferreteria`, `docs/constitucion.md`):
+> se toma **solo lo referido al proceso de desarrollo**. Las reglas del producto (qué hace la
+> aplicación) viven en la especificación (`docs/vision.md`, `docs/requerimientos/`), no acá.
 
 ## Artículo 1 — La especificación es la fuente de verdad
 
@@ -25,7 +26,7 @@ Las fases siguientes (arquitectura general, backend) se definen al terminar esta
 2.1.1. El **diseño arquitectónico de UI** asume que no hay backend y que todos los datos son mocks.
 Decide tecnologías, estructura de carpetas, organización del código y buenas prácticas para
 construir la interfaz que reproduzca la maqueta de computadora al 100 %. **Se parte de la biblioteca
-de componentes de Ferrebress** (Artículo 13) y solo se construye lo que no exista ahí.
+de componentes de Ferrebress** (Artículo 11) y solo se construye lo que no exista ahí.
 2.1.2. La **construcción del frontend** solo hace componentes y pantallas con datos de prueba.
 Ningún componente se da por terminado si no es idéntico a la maqueta de computadora.
 2.1.3. Desde el cierre de las maquetas, la **maqueta de computadora es la fuente de verdad visual**:
@@ -44,7 +45,7 @@ incompatibilidades que genera y el ritmo de revisión del responsable.
 2.3. Antes del diseño de la arquitectura general, las decisiones técnicas que surjan se registran
 como **ADR preliminares de tipo OK**. Esa fase los revisa y produce los ADR formales a
 partir de toda la especificación, considerando rendimiento, simplicidad del código, reutilización
-y **costo** (una aplicación personal debe poder funcionar gratis o casi gratis).
+y costo.
 
 ## Artículo 3 — Tipos de respuesta: SI, OK y NO
 
@@ -72,99 +73,74 @@ alternativa).
 5.2. La decisión final es siempre del responsable del proyecto. Una vez confirmada, se registra
 con su tipo (Artículo 3) junto con las desventajas que se aceptaron.
 
-## Artículo 6 — Mínima carga manual de datos
+## Artículo 6 — Flujo de trabajo
 
-6.1. Se evita siempre que se pueda ingresar datos a mano. Se prefieren la **lectura automática de
-facturas y avisos de pago** (PDF, fotos, correos),
-la **repetición automática** de las cuentas que vuelven cada mes (con el monto del mes anterior como
-estimado) y la **generación automática de código** para leer formatos nuevos.
-6.2. Toda excepción debe estar **justificada explícitamente** en la especificación, indicando si es
-temporal y bajo qué condición se elimina.
-
-## Artículo 7 — Facilidad de uso
-
-7.1. La aplicación debe resultar **más fácil y más rápida que la planilla de Excel** que reemplaza:
-saber qué falta pagar y marcar un pago como hecho tiene que llevar menos pasos que actualizar la
-planilla.
-7.2. Ante dos alternativas funcionalmente equivalentes se elige la que exige menos pasos y menos
-decisiones al usuario.
-
-## Artículo 8 — Flujo de trabajo
-
-8.1. `main` es el único ambiente (pruebas) y la rama por defecto.
-8.2. Cada **tarea** tiene su **branch** con nombre descriptivo (`docs/...`, `feat/...`,
+6.1. `main` es el único ambiente (pruebas) y la rama por defecto.
+6.2. Cada **tarea** tiene su **branch** con nombre descriptivo (`docs/...`, `feat/...`,
 `fix/...`). Mientras se trabaja se hacen **commits chicos** en ese branch; el branch
 puede crecer si sus commits están bien divididos.
-8.3. El **pull request** se crea **solo cuando la tarea del branch está terminada**: el responsable
+6.3. El **pull request** se crea **solo cuando la tarea del branch está terminada**: el responsable
 revisa el estado final del branch en el PR. El agente avisa cada PR creado.
-8.4. Tras aprobar un PR, el responsable lo mergea a `main` y **borra el branch**. Nunca se sigue
+6.4. Tras aprobar un PR, el responsable lo mergea a `main` y **borra el branch**. Nunca se sigue
 trabajando en un branch con PR abierto o mergeado: el trabajo nuevo va en un branch nuevo desde `main`.
-8.5. Excepción: los cambios en `proceso-sdd/` no necesitan revisión; se suben **directo a `main`**,
+6.5. Excepción: los cambios en `proceso-sdd/` no necesitan revisión; se suben **directo a `main`**,
 sin branch ni PR.
-8.6. Excepción: los cambios **gráficos** de la maqueta (`maqueta/`) también van **directo a
+6.6. Excepción: los cambios **gráficos** de la maqueta (`maqueta/`) también van **directo a
 `main`**, sin branch ni PR: el responsable revisa la maqueta y sus capturas, no el código. Si el
-cambio toca requisitos o lineamientos, esa parte sigue el flujo de 8.2–8.4.
-8.7. Cuando una tarea agrega una **librería nueva**, el agente revisa su **licencia** y le informa al
+cambio toca requisitos o lineamientos, esa parte sigue el flujo de 6.2–6.4.
+6.7. Cuando una tarea agrega una **librería nueva**, el agente revisa su **licencia** y le informa al
 responsable las condiciones que imponga; el responsable decide. Si la tarea no agrega librerías, no
 hace falta la revisión. Lo de terceros (incluido lo tomado de Ferrebress) queda listado en
 `TERCEROS.md`.
 
-## Artículo 9 — Registro del proceso
+## Artículo 7 — Registro del proceso
 
-9.1. Los pasos relevantes del proceso y de la interacción con el responsable del proyecto se
+7.1. Los pasos relevantes del proceso y de la interacción con el responsable del proyecto se
 registran en `proceso-sdd/`, de forma genérica e independiente del producto.
 
-## Artículo 10 — Documentación orientada a agentes
+## Artículo 8 — Documentación orientada a agentes
 
-10.1. La especificación la leen principalmente agentes de IA: debe ser **concisa**, describir el
+8.1. La especificación la leen principalmente agentes de IA: debe ser **concisa**, describir el
 **estado actual** (qué debe hacer el sistema) y consumir pocos tokens.
-10.2. No se documenta la historia de cómo se llegó a cada requisito (rondas de preguntas, versiones
+8.2. No se documenta la historia de cómo se llegó a cada requisito (rondas de preguntas, versiones
 anteriores): esa historia queda en git y, a nivel proceso, en `proceso-sdd/`.
-10.3. Las preguntas abiertas viven en un único documento que se achica a medida que se responden.
+8.3. Las preguntas abiertas viven en un único documento que se achica a medida que se responden.
 
-## Artículo 11 — Cuidado de la información
+## Artículo 9 — Cuidado de la información
 
-11.1. Los datos son **finanzas personales**. Solo puede entrar la cuenta de Google autorizada del
-responsable; cualquier otra cuenta ve un aviso y no accede a nada. → Q-29 (cambio propuesto: cada
-cuenta de Google ve solo su propia planilla).
-11.1.1. Los datos se guardan y se leen **solo en una Google Sheet de la cuenta de Gmail con la que se
-entró** (ADR-0001). La aplicación no guarda copias de los datos en otro lugar ni importa o exporta
-archivos de Excel.
-11.2. Los montos, cuentas, números de cliente, facturas y correos reales **no se suben al
-repositorio** ni se usan como datos de prueba sin aprobación explícita del responsable. Los datos de
-prueba son inventados y verosímiles.
-11.3. Todo material recibido se revisa antes de subirlo al repositorio. No se publican datos
+9.1. Todo material recibido se revisa antes de subirlo al repositorio. No se publican datos
 personales de terceros.
+9.2. Los datos de prueba son inventados y verosímiles.
 
-## Artículo 12 — Código orientado a agentes
+## Artículo 10 — Código orientado a agentes
 
-12.1. Rige para **todo el código** del proyecto: frontend, backend, scripts y pruebas. El código lo
+10.1. Rige para **todo el código** del proyecto: frontend, backend, scripts y pruebas. El código lo
 escriben y lo leen principalmente agentes de IA: debe poder entenderse y cambiarse leyendo pocos
 archivos y gastando pocos tokens.
-12.2. **KISS y YAGNI:** se construye lo que hace falta hoy, de la forma más simple.
-12.3. **Responsabilidad única:** cada módulo hace una sola cosa. El código se organiza **por caso de
+10.2. **KISS y YAGNI:** se construye lo que hace falta hoy, de la forma más simple.
+10.3. **Responsabilidad única:** cada módulo hace una sola cosa. El código se organiza **por caso de
 uso**, no por capa técnica, para que un cambio toque pocas carpetas.
-12.4. Ninguna abstracción (interfaz, componente base, capa genérica) sin **dos usos reales** hoy.
-12.5. **Cada regla del negocio vive en un solo lugar**. No se unifica código que solo se parece.
-12.6. **Convenciones fijas**, escritas una vez en `src/CONVENTIONS.md` y respetadas siempre:
+10.4. Ninguna abstracción (interfaz, componente base, capa genérica) sin **dos usos reales** hoy.
+10.5. **Cada regla del negocio vive en un solo lugar**. No se unifica código que solo se parece.
+10.6. **Convenciones fijas**, escritas una vez en `src/CONVENTIONS.md` y respetadas siempre:
 estructura, nombres, glosario del dominio (término de la especificación → nombre en el código) y
 nombres únicos en todo el proyecto, para que una búsqueda encuentre una sola cosa. Si un cambio
 necesita apartarse de una convención, primero se cambia la convención; no hay excepciones sueltas.
-12.7. **Límites medibles verificados por una herramienta** (complejidad, largo de funciones y
+10.7. **Límites medibles verificados por una herramienta** (complejidad, largo de funciones y
 archivos, anidamiento, parámetros, dependencias entre carpetas): una regla que no se verifica
 automáticamente es solo una sugerencia.
-12.8. Lo reutilizable en otros proyectos queda separado de lo propio del producto. Los datos de
+10.8. Lo reutilizable en otros proyectos queda separado de lo propio del producto. Los datos de
 prueba quedan separados del código y de las reglas.
-12.9. **Idioma:** código y comentarios en inglés. La especificación y la conversación con el
+10.9. **Idioma:** código y comentarios en inglés. La especificación y la conversación con el
 responsable siguen en castellano. Los comentarios explican solo el porqué, y cada pantalla o caso
 de uso cita su identificador (1.3).
 
-## Artículo 13 — Reutilización de Ferrebress
+## Artículo 11 — Reutilización de Ferrebress
 
-13.1. Antes de construir un componente, una regla de estilo o una herramienta, se busca en
+11.1. Antes de construir un componente, una regla de estilo o una herramienta, se busca en
 Ferrebress (`carlos-illobre/ferreteria`): biblioteca `src/frontend/lib/` (tablero, gráfico de
 barras, tablas, tarjetas, temas), marco de la aplicación, ingreso con Google, maqueta y sus
 herramientas de verificación. Si existe, se reutiliza; si hay que cambiarlo, se cambia lo mínimo.
-13.2. Lo que se copie conserva su licencia (0BSD) y se anota en `TERCEROS.md` con su origen.
-13.3. Lo propio de la ferretería (productos, proveedores, cámara, códigos de barras, marca
+11.2. Lo que se copie conserva su licencia (0BSD) y se anota en `TERCEROS.md` con su origen.
+11.3. Lo propio de la ferretería (productos, proveedores, cámara, códigos de barras, marca
 Ferrebress) **no** se copia.
