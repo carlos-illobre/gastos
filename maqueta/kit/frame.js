@@ -1,10 +1,10 @@
 /* =========================================================================
-   pancake-mockup · el marco de la computadora (1366 × 768)
+   kit de la maqueta · el marco de la computadora (1366 × 768)
    Arma el menú lateral (con la marca, el sol y la luna y la persona), la
    cabecera (título, botones de la pantalla y el «…»), las pestañas como
    interruptor segmentado, las capas (diálogo, hoja lateral, menú flotante,
-   tostada, ayuda «?»), el teclado (Alt muestra las teclas, Alt O cambia el
-   modo, Esc cierra) y el panel «Estados».
+   tostada, ayuda «?»), el teclado (Esc cierra; sin atajos
+   Alt + letra, fuera del MVP) y el panel «Estados».
 
    Una pantalla carga, en este orden:
      <head>  theme.js, kit.css (y su propio CSS)
@@ -25,7 +25,7 @@
    ========================================================================= */
 (function () {
   "use strict";
-  if (!window.MockTheme) console.error("pancake-mockup: falta cargar theme.js en el <head>, antes de kit.css");
+  if (!window.MockTheme) console.error("maqueta: falta cargar theme.js en el <head>, antes de kit.css");
   var APP = window.MOCK_APP || {};
   var MENU = APP.menu || [];
   var body = document.body;
@@ -126,6 +126,14 @@
     requestAnimationFrame(function () { el.classList.add("is-in"); });
     return api;
   }
+  /* Ferrebress: un «?» al final de las acciones secundarias explica qué hace cada una (data-desc) */
+  function moreHelp(items) {
+    var rows = items.filter(function (b) { return b.dataset.desc; });
+    if (!rows.length) return null;
+    var t = document.getElementById("help-more-acts") || document.body.appendChild(h('<template id="help-more-acts"></template>'));
+    t.innerHTML = rows.map(function (b) { return "<p><b>" + esc(b.dataset.label || b.textContent.trim()) + ".</b> " + esc(b.dataset.desc) + "</p>"; }).join("");
+    return h('<button class="help-q" data-help="#help-more-acts" data-help-title="Qué hace cada una" data-help-width="360" aria-label="Qué hace cada acción">?</button>');
+  }
   function closePopovers(except) { stack.slice().forEach(function (l) { if (l.kind === "popover" && l.anchor !== except && !(except && l.el.contains(except))) l.close(); }); }
   document.addEventListener("mousedown", function (e) {
     var t = top();
@@ -182,29 +190,15 @@
     help(q, { title: q.dataset.helpTitle, body: helpBody(q.dataset.help), width: +q.dataset.helpWidth || 0 });
   });
 
-  /* ---------------- El teclado ----------------
-     data-key="G" en un botón: con Alt apretado se ve la tecla; Alt G lo toca. Alt O cambia el modo desde
-     cualquier lugar (también con el cursor en un campo), salvo que una capa abierta use la O. Esc cierra. */
+  /* ---------------- El teclado: solo Esc (los atajos Alt + letra quedan fuera del MVP) ---------------- */
   function decorate(root) {
-    $$("[data-key]", root).forEach(function (el) {
-      if (el.dataset.keyPlaced) return; el.dataset.keyPlaced = "1";
-      el.insertAdjacentHTML("beforeend", '<span class="key">' + esc(el.dataset.key) + "</span>");
-    });
     paint(root);
   }
   function visible(el) { return !!(el && el.getClientRects().length) && getComputedStyle(el).visibility !== "hidden" && !el.closest("[hidden]"); }
+  /* Ferrebress: los atajos de teclado (Alt + letra) quedan fuera del MVP; Esc sigue cerrando la capa de arriba */
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Alt") { body.classList.add("show-keys"); return; }
-    if (e.key === "Escape") { var t = top(); if (t) { t.close("cancel"); e.preventDefault(); } return; }
-    if (!e.altKey || e.ctrlKey || e.metaKey) return;
-    var letter = (e.code && /^Key[A-Z]$/.test(e.code)) ? e.code.slice(3) : (e.key || "").toUpperCase();
-    var scope = top() ? top().el : document;
-    var target = $$('[data-key="' + letter + '"]', scope).filter(visible)[0];
-    if (!target && letter === "O") { e.preventDefault(); window.MockTheme.toggle(); return; }
-    if (target) { e.preventDefault(); target.click(); }
+    if (e.key === "Escape") { var t = top(); if (t) { t.close("cancel"); e.preventDefault(); } }
   });
-  document.addEventListener("keyup", function (e) { if (e.key === "Alt") body.classList.remove("show-keys"); });
-  window.addEventListener("blur", function () { body.classList.remove("show-keys"); });
 
   /* ---------------- El sol y la luna ---------------- */
   function themeButton(cls) {
@@ -213,7 +207,7 @@
   }
   function paintThemeButtons() {
     var dark = window.MockTheme.get() === "dark", label = dark ? "Modo claro" : "Modo oscuro";
-    $$("[data-theme-toggle]").forEach(function (b) { b.setAttribute("aria-pressed", String(dark)); b.setAttribute("aria-label", label); b.title = label + " · Alt O"; b.dataset.tip = label; });
+    $$("[data-theme-toggle]").forEach(function (b) { b.setAttribute("aria-pressed", String(dark)); b.setAttribute("aria-label", label); b.title = label; b.dataset.tip = label; });
   }
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-theme-toggle]")) window.MockTheme.toggle(); });
   document.addEventListener("themechange", function () { paintThemeButtons(); syncPanel(); });
@@ -302,34 +296,58 @@
 
     var app = h('<div class="app"></div>');
     var side = h('<nav class="sidebar" aria-label="Menú"></nav>');
+    /* «Más» cerrado muestra la suma de los avisos de adentro (ej.: anomalías abiertas): siempre a la vista */
+    var moreCount = MENU.reduce(function (t, m) { return t + (m.more && m.count ? m.count : 0); }, 0);
     side.innerHTML = '<div class="brand"><span class="brand-mark">' + esc(APP.mark || (APP.name || "M").charAt(0)) + '</span><span class="brand-name">' + esc(APP.name || "Maqueta") + "</span>" +
       themeButton() + '<button class="btn btn-plain btn-icon sm collapse" data-tip="Minimizar el menú" aria-label="Minimizar el menú">' + icon("panel-left-close", "icon") + "</button></div>" +
-      MENU.map(function (m) {
-        return '<button class="side-item' + (m.id === section.id ? " is-active" : "") + '" data-go="' + firstOf(m) + '" data-tip="' + esc(m.name) + '"' + (m.key ? ' data-key="' + m.key + '"' : "") + ">" +
+      '<div class="side-scroll">' + MENU.map(function (m, i) {
+        /* Ferrebress: las secundarias (more: true) van agrupadas debajo de «Más» */
+        var head = m.more && !(i && MENU[i - 1].more) ? '<button class="side-item side-more-btn" data-tip="Más" aria-expanded="false">' + icon("ellipsis", "icon") + '<span class="label">Más</span>' + (moreCount ? '<span class="count more-count" title="Avisos dentro de «Más»">' + moreCount + "</span>" : "") + icon("chevron-down", "icon-s chev") + "</button>" : "";
+        return head + '<button class="side-item' + (m.more ? " is-more" : "") + (m.id === section.id ? " is-active" : "") + '" data-go="' + firstOf(m) + '" data-tip="' + esc(m.name) + '"' + (m.key ? ' data-key="' + m.key + '"' : "") + ">" +
           icon(m.icon || "circle", "icon") + '<span class="label">' + esc(m.name) + "</span>" + (m.count ? '<span class="count">' + m.count + "</span>" : "") + "</button>";
-      }).join("") +
+      }).join("") + "</div>" +
       '<div class="sidebar-foot"><button class="user" data-tip="' + esc(user.name) + '"><span class="avatar">' + esc(initials) + '</span><span class="txt"><span class="name">' + esc(user.name) + '</span><span class="role">' + esc(user.role || "") + "</span></span>" + icon("chevron-up", "icon-s") + "</button></div>";
     $(".theme-btn", side).dataset.key = "O";
+    var moreBtn = $(".side-more-btn", side);
+    if (moreBtn) {
+      /* Abierto si la pantalla actual es una de las secundarias, o si quedó abierto */
+      var open = !!section.more || ss("pm-more") === "1";
+      function setMore(o) { side.classList.toggle("more-open", o); moreBtn.setAttribute("aria-expanded", o ? "true" : "false"); moreBtn.classList.toggle("has-active", !o && !!section.more); }
+      setMore(open);
+      requestAnimationFrame(showActive);
+      moreBtn.addEventListener("click", function () { var o = !side.classList.contains("more-open"); setMore(o); ss("pm-more", o ? "1" : "0"); });
+    }
 
+    /* La pantalla activa siempre a la vista dentro de la lista del menú (si no entra, la lista se desplaza) */
+    function showActive() {
+      var sc = $(".side-scroll", side), act = $(".side-scroll .is-active", side); if (!sc || !act) return;
+      var top = act.offsetTop - sc.offsetTop, bottom = top + act.offsetHeight;
+      if (bottom > sc.scrollTop + sc.clientHeight) sc.scrollTop = bottom - sc.clientHeight + 8;
+      else if (top < sc.scrollTop) sc.scrollTop = top - 8;
+    }
     var main = h('<div class="main"></div>');
     var header = h('<header class="header"><div class="titles"></div><div class="actions"></div></header>');
     var crumb = body.dataset.crumb ? body.dataset.crumb.split("|") : null;
-    $(".titles", header).innerHTML = (crumb ? '<div class="crumb"><a href="#" data-go="' + esc(crumb[1]) + '">' + esc(crumb[0]) + "</a>" + icon("chevron-right", "icon-s") + "</div>" : "") + '<h1 class="t-title">' + esc(title) + "</h1>";
+    $(".titles", header).innerHTML = (crumb ? '<div class="crumb"><a href="#" class="crumb-back" data-go="' + esc(crumb[1]) + '" title="Volver a ' + esc(crumb[0]) + '">' + icon("arrow-left", "icon-s") + esc(crumb[0]) + "</a></div>" : "") + '<h1 class="t-title">' + esc(title) + "</h1>";
     var tpl = $("#header-actions");
     if (tpl && !denied) $(".actions", header).appendChild(tpl.content.cloneNode(true));
     if (tpl) tpl.remove();
+    /* Ferrebress: sin menú «…»; las acciones que iban ahí se ven en pantalla, en la cabecera, a la derecha del título */
     var hidden = $$("[data-dots-item]", header);
+    var moreRow = null;
     if (hidden.length) {
-      var dots = h('<button class="btn btn-plain btn-icon dots" aria-label="Más acciones" data-tip="Más">' + icon("ellipsis", "icon") + "</button>");
-      $(".actions", header).appendChild(dots);
-      dots.addEventListener("click", function () {
-        menu(dots, $$("[data-dots-item]", header).map(function (b) {
-          var ic = b.dataset.icon || (b.querySelector("[data-icon]") ? b.querySelector("[data-icon]").dataset.icon : null);
-          return { icon: ic, label: esc(b.dataset.label || b.textContent.trim()), danger: b.classList.contains("btn-danger"), onClick: function () { b.click(); } };
-        }));
+      moreRow = h('<div class="more-acts"></div>');
+      var shown = $$(".actions .btn:not([data-dots-item])", header).map(function (x) { return x.textContent.trim(); });
+      hidden.forEach(function (b) {
+        if (shown.indexOf((b.dataset.label || b.textContent).trim()) >= 0) return;  /* ya está en la cabecera */
+        var ic = b.dataset.icon || (b.querySelector("[data-icon]") ? b.querySelector("[data-icon]").dataset.icon : null);
+        var v = h('<button class="btn btn-plain sm' + (b.classList.contains("btn-danger") ? " is-danger" : "") + '">' + (ic ? icon(ic, "icon-s") : "") + esc(b.dataset.label || b.textContent.trim()) + "</button>");
+        v.addEventListener("click", function () { b.click(); });
+        moreRow.appendChild(v);
       });
     }
     main.appendChild(header);
+    if (moreRow && moreRow.children.length) { var mh = moreHelp(hidden); if (mh) moreRow.appendChild(mh); header.insertBefore(moreRow, $(".actions", header)); }
     if (section.tabs && section.tabs.length > 1 && !denied) {
       var active = body.dataset.tab || screenId;
       var tabs = h('<nav class="tabs" role="tablist"></nav>');
@@ -353,7 +371,7 @@
       this.innerHTML = icon(c ? "panel-left-open" : "panel-left-close", "icon");
       this.dataset.tip = c ? "Agrandar el menú" : "Minimizar el menú";
       ss("pm-collapsed", c ? "1" : "0");
-      setTimeout(function () { placeInk(true); }, 340);
+      setTimeout(function () { placeInk(true); showActive(); }, 340);
     });
     $(".user", side).addEventListener("click", function () {
       menu(this, [{ icon: "settings", label: "Configuración" }, "sep", { icon: "log-out", label: "Salir", danger: true }], { side: "top", alignRight: false });

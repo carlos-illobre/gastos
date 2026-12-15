@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inicio · Gastos · celular</title>
+<!-- La tarea, en una línea: pasar los pagos del mes a Pagado (o Vencido) y ver cómo vienen los meses. -->
+<script src="../../kit/theme.js"></script>
+<link rel="stylesheet" href="../../kit/kit.css">
+<link rel="stylesheet" href="../../fb.css">
+<script src="../../fb.js"></script>
+<style>
+  .home { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--s5); align-items: start; }
+  .home > * { min-width: 0; }
+  .main-col { display: grid; gap: var(--s4); }
+  .board { }
+  .due { margin-bottom: var(--s3); }
+  .kb-card .r1 { display: flex; align-items: baseline; gap: 6px; }
+  .kb-card .r1 .t-row { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .kb-card .r1 .kb-amt { margin-left: auto; font-size: 15px; }
+  .kb-card .when { display: flex; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  .months .table tbody tr { cursor: pointer; }
+  .months .table tbody tr:hover td { background: var(--surface-hover); }
+  .months .table tr.is-cur td { background: var(--brand-soft); }
+  .who-in { display: flex; align-items: center; gap: var(--s2); }
+  .delta { display: inline-flex; align-items: center; gap: 4px; font-weight: 650; font-size: 13px; white-space: nowrap; }
+  .delta.up { color: var(--urgent-text); }
+  .delta.down { color: var(--success-text); }
+  .side { display: grid; gap: var(--s4); }
+  .chart { height: 190px; }
+  .fb-bars .col { cursor: pointer; }
+  .fb-bars .amt { font: 600 11px/1 var(--font-display); color: var(--text-2); }
+  .fb-bars .col { grid-template-rows: auto 1fr auto; }
+  .avg { display: flex; justify-content: space-between; margin-top: var(--s3); }
+  .bar-list { display: grid; gap: var(--s3); }
+  .bar-item { display: grid; gap: 6px; }
+  .bar-item .row { justify-content: space-between; gap: 8px; }
+  .bar { height: 8px; border-radius: 99px; background: var(--sunken-2); overflow: hidden; }
+  .bar > b { display: block; height: 100%; border-radius: 99px; background: var(--brand); }
+  .side .card-head { display: flex; align-items: center; gap: var(--s2); }
+  .side .card-head .t-section { margin-right: auto; }
+</style>
+</head>
+<body class="phone" data-screen="home" data-title="Julio">
+<template id="header-actions">
+  <button hidden data-dots-item data-icon="file-spreadsheet" onclick="Mock.toast('Se bajó el historial en Excel', {ok: true})">Bajar en Excel</button>
+</template>
+<main id="screen">
+  <div class="stack">
+    <div class="hero due"><span class="hero-label">Falta pagar</span><span class="hero-n num" id="due"></span></div>
+    <div class="board" id="board"></div>
+    <h2 class="t-section">Gasto por mes</h2>
+    <div class="card"><div class="card-body"><div class="chart" id="chart"></div><div class="avg quiet"><span>Promedio</span><span class="num" id="avg"></span></div></div></div>
+    <div class="row"><h2 class="t-section grow">Mayores gastos</h2><div class="segmented" id="range"><button class="is-selected" data-r="all">6 meses</button><button data-r="cur">Julio</button></div></div>
+    <div class="card"><div class="card-body bar-list" id="top"></div></div>
+    <h2 class="t-section">Historial por mes</h2>
+    <div id="months"></div>
+  </div>
+</main>
+<template id="action-bar">
+  <div class="bar-row"><button class="btn btn-primary lg block" id="add"><i class="icon-s" data-icon="plus"></i>Cargar gasto</button></div>
+</template>
+<script src="../../app.js"></script>
+<script src="../../kit/icons.js"></script>
+<script src="../../kit/phone-frame.js"></script>
+<script src="../../home.js"></script>
+</body>
+</html>

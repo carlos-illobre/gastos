@@ -1,5 +1,5 @@
 /* =========================================================================
-   pancake-mockup · el marco del celular (390 × 844, táctil)
+   kit de la maqueta · el marco del celular (390 × 844, táctil)
    Arma el aparato: la cabecera (título grande, el sol y la luna, los botones de
    la pantalla y el «…»), la cabecera chica que aparece al desplazarse, las
    pestañas como interruptor segmentado, la barra de la acción principal, el
@@ -21,7 +21,7 @@
    ========================================================================= */
 (function () {
   "use strict";
-  if (!window.MockTheme) console.error("pancake-mockup: falta cargar theme.js en el <head>, antes de kit.css");
+  if (!window.MockTheme) console.error("maqueta: falta cargar theme.js en el <head>, antes de kit.css");
   var APP = window.MOCK_APP || {};
   var MENU = APP.menu || [];
   var body = document.body;
@@ -136,6 +136,14 @@
   }
   function dialog(o) { return sheet(o); }
   function drawer(o) { return page({ title: o.title, body: o.body, foot: o.foot, onClose: o.onClose }); }
+  /* Ferrebress: un «?» al final de las acciones secundarias explica qué hace cada una (data-desc) */
+  function moreHelp(items) {
+    var rows = items.filter(function (b) { return b.dataset.desc; });
+    if (!rows.length) return null;
+    var t = document.getElementById("help-more-acts") || document.body.appendChild(h('<template id="help-more-acts"></template>'));
+    t.innerHTML = rows.map(function (b) { return "<p><b>" + esc(b.dataset.label || b.textContent.trim()) + ".</b> " + esc(b.dataset.desc) + "</p>"; }).join("");
+    return h('<button class="help-q" data-help="#help-more-acts" data-help-title="Qué hace cada una" data-help-width="360" aria-label="Qué hace cada acción">?</button>');
+  }
   function popover(anchor, content, o) { return sheet({ body: content, onClose: o && o.onClose }); }
   /* Mock.toast(texto, {ok, icon, undo: fn, action: {label, fn}, ms}): arriba del menú y de la barra de acción */
   function toast(text, o) {
@@ -274,16 +282,18 @@
       '<div class="ph-title-row"><h1 class="t-title">' + esc(title) + "</h1>" + themeButton() + '<div class="ph-actions"></div></div></header>');
     var tpl = $("#header-actions");
     if (tpl && !denied) $(".ph-actions", head).appendChild(tpl.content.cloneNode(true));
+    /* Ferrebress: sin menú «…»; las acciones que iban ahí se ven en pantalla, debajo del título */
     var hidden = $$("[data-dots-item]", head);
     if (hidden.length) {
-      var dots = h('<button class="btn btn-soft btn-icon dots" aria-label="Más acciones">' + icon("ellipsis", "icon") + "</button>");
-      $(".ph-actions", head).appendChild(dots);
-      dots.addEventListener("click", function () {
-        menu(dots, hidden.map(function (b) {
-          var ic = b.dataset.icon || (b.querySelector("[data-icon]") ? b.querySelector("[data-icon]").dataset.icon : null);
-          return { icon: ic, label: esc(b.dataset.label || b.textContent.trim()), danger: b.classList.contains("btn-danger"), onClick: function () { b.click(); } };
-        }), { title: "Más" });
+      var row = h('<div class="ph-more-acts"></div>');
+      hidden.forEach(function (b) {
+        var ic = b.dataset.icon || (b.querySelector("[data-icon]") ? b.querySelector("[data-icon]").dataset.icon : null);
+        var v = h('<button class="btn btn-soft sm' + (b.classList.contains("btn-danger") ? " is-danger" : "") + '">' + (ic ? icon(ic, "icon-s") : "") + esc(b.dataset.label || b.textContent.trim()) + "</button>");
+        v.addEventListener("click", function () { b.click(); });
+        row.appendChild(v);
       });
+      var mh = moreHelp(hidden); if (mh) row.appendChild(mh);
+      head.appendChild(row);
     }
     scroll.appendChild(head);
     if (!back && !denied && section.tabs && section.tabs.length > 1) {
@@ -308,7 +318,10 @@
     if (bt && !denied) bar.appendChild(bt.content.cloneNode(true));
     app.appendChild(bar);
     ["#header-actions", "#action-bar"].forEach(function (s) { var t = $(s); if (t) t.remove(); });
-    var shown = MENU.length > 5 ? MENU.slice(0, 4) : MENU, rest = MENU.length > 5 ? MENU.slice(4) : [];
+    /* Ferrebress: en la barra van las partes principales (sin «more») y las demás en «Más»; sin marcas, como el kit */
+    var main = MENU.filter(function (m) { return !m.more; });
+    var shown = main.length < MENU.length && main.length <= 4 ? main : MENU.length > 4 ? MENU.slice(0, 3) : MENU;
+    var rest = MENU.filter(function (m) { return shown.indexOf(m) < 0; });
     var nav = h('<nav class="ph-nav" aria-label="Menú"></nav>');
     nav.innerHTML = shown.map(function (m) {
       return '<button class="ph-nav-item' + (m.id === section.id ? " is-active" : "") + '" data-go="' + firstOf(m) + '"><span class="pip">' + icon(m.icon || "circle", "icon-l") +

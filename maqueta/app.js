@@ -1,14 +1,13 @@
 /* Lo compartido por la computadora y el celular: menú, cuentas y el historial de la planilla. */
 window.MOCK_APP = {
   name: "Gastos", mark: "G",
-  user: { name: "Usuario de prueba", role: "Personal", initials: "UP" },
+  user: { name: "Usuario de prueba", role: "usuario@gmail.com", initials: "UP" },
   menu: [
-    { id: "month", name: "Este mes", icon: "calendar", key: "M" },
-    { id: "history", name: "Historial", icon: "chart-column", key: "H" },
+    { id: "home", name: "Inicio", icon: "house", key: "I" },
     { id: "bills", name: "Cuentas", icon: "receipt-text", key: "C" },
     { id: "settings", name: "Ajustes", icon: "settings", key: "A" }
   ],
-  ready: ["month", "history"]
+  ready: ["home", "month", "login"]
 };
 
 /* Las cuentas fijas: ícono, rubro y día de vencimiento */
@@ -98,3 +97,18 @@ window.G = {
     return '<span class="delta ' + (up ? "up" : "down") + '">' + Mock.icon(up ? "trending-up" : "trending-down", "icon-s") + (up ? "+" : "") + p + " %</span>";
   }
 };
+
+/* Los meses como filas: enero a junio de la planilla y julio, el mes en curso */
+G.months = function () {
+  var jul = {}; JULY.forEach(function (b) { jul[b.n] = b.amt; });
+  var all = HISTORY.map(function (h, i) { return { id: i, m: h.m, name: h.name, v: h.v }; })
+    .concat([{ id: 6, m: "Jul", name: "Julio", v: jul, cur: true }]);
+  all.forEach(function (x, i) {
+    x.t = G.sum(x.v);
+    x.n = Object.keys(x.v).length;
+    x.prev = i ? all[i - 1] : null;
+    x.top = Object.keys(x.v).sort(function (a, b) { return x.v[b] - x.v[a]; })[0];
+  });
+  return all;
+};
+G.ICON = function (n) { return (BILLS[n] || { icon: "shopping-cart" }).icon; };
