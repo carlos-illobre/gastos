@@ -3,9 +3,11 @@
 - **RF-HI-01** `[SI]` **Debajo del tablero**, una grilla con **una fila por mes** y **una columna por
   cuenta**, como la planilla actual, más el total del mes.
 - **RF-HI-02** `[SI]` Desde la grilla se pueden **agregar** y **renombrar** columnas. `[OK]` También
-  moverlas de lugar. Cada columna es una cuenta: agregar una columna crea su tarjeta en el tablero.
+  moverlas de lugar. Cada columna es una cuenta: agregar una columna crea su tarjeta en el tablero ya en el mes en curso.
+  El nombre nuevo de una columna renombrada se ve en todos los meses.
 - **RF-HI-03** `[OK]` **Quitar una columna la oculta**: deja de verse en pantalla pero sus datos siguen en
-  la Google Sheet, y se puede **volver a mostrar**.
+  la Google Sheet, y se puede **volver a mostrar**. Un pago sin pagar de una cuenta oculta sigue en el
+  tablero hasta pagarse; desde el mes siguiente no se crea.
 - **RF-HI-04** `[OK]` La grilla se desliza de costado cuando no entran las columnas; el mes y el total
   quedan fijos. En cada mes se destaca el gasto más grande y, en el mes en curso, lo que falta pagar.
 - **RF-HI-05** `[OK]` Cada fila muestra si el total subió o bajó contra el mes anterior.

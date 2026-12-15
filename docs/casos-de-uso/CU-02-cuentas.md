@@ -10,7 +10,11 @@ Nombre, asunto del correo de su factura, día del mes desde el que se busca la f
 recomendado (texto libre), orden y visible u oculta. Valen para todos los meses.
 
 ## Flujos
-- **Agregar:** desde el «+» de la grilla, con sus datos. → Q-41
+- **Agregar:** desde el «+» de la grilla, con sus datos. Su tarjeta aparece en el tablero **ya en el
+  mes en curso**.
 - **Editar los datos:** desde la tarjeta del tablero o el encabezado de su columna.
-- **Renombrar** y **mover** la columna. → Q-42
-- **Ocultar:** deja de verse; sus datos siguen en la planilla. **Mostrar** otra vez una oculta. → Q-43
+- **Renombrar** y **mover** la columna. El nombre nuevo se ve en **todos los meses**, también los
+  anteriores: es la misma cuenta.
+- **Ocultar:** deja de verse; sus datos siguen en la planilla. Si tiene un pago sin pagar, esa tarjeta
+  **sigue en el tablero hasta pagarse**; desde el mes siguiente ya no se crea. **Mostrar** otra vez una
+  oculta.

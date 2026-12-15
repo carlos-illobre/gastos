@@ -4,7 +4,8 @@
   curso, en tres columnas: **Pendientes**, **Vencidas** y **Pagadas**.
 - **RF-PA-02** `[OK]` **El día 1 de cada mes se crea en Pendientes una tarjeta por cada columna
   visible** de la grilla, sin monto («esperando la factura») hasta que llega el correo. Las columnas
-  ocultas y Supermercado (informativa) no tienen tarjeta.
+  ocultas y Supermercado (informativa) no tienen tarjeta. Sin servidor, las tarjetas se crean en el
+  **primer ingreso del mes**.
 - **RF-PA-03** `[SI]` Cada tarjeta lleva el **nombre del servicio**, el **asunto del correo** de su
   factura y el **día del mes a partir del cual la aplicación busca** si llegó. `[OK]` Son datos de la
   **cuenta**: valen para todos los meses aunque se carguen desde la tarjeta (o al agregar la columna).
@@ -16,7 +17,8 @@
   vencimiento** del correo (módulo CO).
 - **RF-PA-05** `[OK]` Un pendiente **pasa solo a Vencidas el día siguiente a su vencimiento** si no se
   movió a Pagadas. Una vencida **sigue en el tablero, mes a mes, hasta pagarse**, y **cuenta en el mes
-  en que venció**.
+  en que venció**. Un pago **sin factura no tiene vencimiento** y no vence solo, salvo que el usuario
+  cargue la fecha a mano.
 - **RF-PA-06** `[SI]` Solo el usuario pasa un pago a Pagadas, arrastrando la tarjeta o con su botón
   «Pasar a…». `[OK]` Todo movimiento se puede deshacer en el momento.
 - **RF-PA-07** `[OK]` Al pasar un pago a Pagadas se cargan a mano el **recargo por intereses** y el
