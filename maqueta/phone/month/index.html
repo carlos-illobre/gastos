@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Este mes · Gastos · celular</title>
+<!-- La tarea, en una línea: ver qué cuentas faltan pagar este mes y marcarlas como pagadas. -->
+<script src="../../kit/theme.js"></script>
+<link rel="stylesheet" href="../../kit/kit.css">
+<style>
+  .sum { display: grid; gap: var(--s2); }
+  .sum .row { justify-content: space-between; }
+  .delta { display: inline-flex; align-items: center; gap: 4px; font-weight: 650; font-size: 13px; }
+  .delta.up { color: var(--urgent-text); }
+  .delta.down { color: var(--success-text); }
+  .stat-pills { flex-wrap: nowrap; overflow-x: auto; }
+  .item .end { align-items: flex-end; }
+</style>
+</head>
+<body class="phone" data-screen="month" data-title="Julio">
+
+<template id="header-actions">
+  <button hidden data-dots-item data-icon="file-spreadsheet" onclick="Mock.toast('Se bajó julio en Excel', {ok: true})">Bajar en Excel</button>
+</template>
+
+<main id="screen">
+  <div class="stack">
+    <div class="card"><div class="card-body sum">
+      <div class="hero">
+        <span class="hero-label">Falta pagar</span>
+        <span class="hero-n num" id="todo-n"></span>
+      </div>
+      <div class="meter"><b id="meter"></b></div>
+      <div class="row quiet"><span id="paid-txt"></span><span id="cmp"></span></div>
+    </div></div>
+    <div class="stat-pills" id="filters"></div>
+    <div class="list" id="list"></div>
+  </div>
+</main>
+
+<template id="action-bar">
+  <div class="bar-row">
+    <button class="btn btn-primary lg block" id="add"><i class="icon-s" data-icon="plus"></i>Cargar gasto</button>
+  </div>
+</template>
+
+<script src="../../app.js"></script>
+<script src="../../kit/icons.js"></script>
+<script src="../../kit/phone-frame.js"></script>
+<script>
+  Mock.addState({ id: "case", label: "Caso", options: [["normal", "Mitad del mes"], ["done", "Todo pagado"]] });
+  var bills = JULY.map(function (b) { return Object.assign({}, b); });
+  if (Mock.param("case") === "done") bills.forEach(function (b) { if (!b.paid) { b.paid = BILLS[b.n].due; b.est = false; } });
+  var JUN = HISTORY[HISTORY.length - 1].v, JUN_T = G.sum(JUN);
+  var filter = "todo";
+  var ORDER = { late: 0, soon: 1, todo: 2, paid: 3 };
+  var F = { late: ["error", "Vencidas"], soon: ["urgent", "Esta semana"], todo: ["", "Por pagar"], paid: ["success", "Pagadas"] };
+
+  function render() {
+    bills.forEach(function (b) { b.st = G.state(b); });
+    var sum = function (a) { return a.reduce(function (s, b) { return s + b.amt; }, 0); };
+    var todo = bills.filter(function (b) { return b.st !== "paid"; });
+    var paid = bills.filter(function (b) { return b.st === "paid"; });
+    var total = sum(bills);
+    Mock.$("#todo-n").innerHTML = Mock.moneyHtml(sum(todo));
+    Mock.$("#meter").style.width = Math.round(sum(paid) / total * 100) + "%";
+    Mock.$("#paid-txt").textContent = "Pagaste " + paid.length + " de " + bills.length;
+    Mock.$("#cmp").innerHTML = "Contra junio " + G.delta(total, JUN_T);
+
+    var n = { late: 0, soon: 0, todo: todo.length, paid: paid.length };
+    bills.forEach(function (b) { if (b.st === "late" || b.st === "soon") n[b.st]++; });
+    Mock.$("#filters").innerHTML = ["late", "soon", "todo", "paid"].filter(function (k) { return n[k] || k === filter; }).map(function (k) {
+      return '<button class="stat-pill ' + F[k][0] + '" data-f="' + k + '" aria-pressed="' + (k === filter) + '">' + F[k][1] + ' <b class="n">' + n[k] + "</b></button>";
+    }).join("");
+
+    var shown = bills.filter(function (b) {
+      return filter === "todo" ? b.st !== "paid" : b.st === filter;
+    }).sort(function (a, b) { return ORDER[a.st] - ORDER[b.st] || BILLS[a.n].due - BILLS[b.n].due; });
+    Mock.$("#list").innerHTML = shown.length ? shown.map(function (b) {
+      var info = BILLS[b.n], s = G.STATES[b.st];
+      return '<button class="item" data-b="' + b.n + '"><span class="thumb"><i class="icon" data-icon="' + info.icon + '"></i></span>' +
+        '<span class="main"><span class="t-row">' + b.n + '</span><span class="quiet">' + G.dueText(b).replace(/ · en \d+ días/, "") + "</span></span>" +
+        '<span class="end"><span class="t-row num">' + Mock.money(b.amt) + "</span>" +
+        (b.st === "todo" ? (b.est ? '<span class="quieter">estimado</span>' : G.delta(b.amt, JUN[b.n])) : '<span class="pill ' + s[0] + '">' + s[2] + "</span>") + "</span></button>";
+    }).join("") : '<div class="empty"><div class="badge"><i class="icon-l" data-icon="circle-check"></i></div><div class="t-section">No queda nada por pagar</div></div>';
+    if (window.paintIcons) window.paintIcons(document);
+  }
+
+  Mock.ready(function () {
+    render();
+    Mock.$("#filters").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-f]"); if (!b) return; filter = b.dataset.f; render();
+    });
+    Mock.$("#list").addEventListener("click", function (e) {
+      var it = e.target.closest("[data-b]"); if (!it) return;
+      var b = bills.filter(function (x) { return x.n === it.dataset.b; })[0];
+      if (b.st === "paid") return;
+      var sh = Mock.sheet({
+        title: b.n, subtitle: G.dueText(b), icon: BILLS[b.n].icon,
+        body: '<div class="stack"><div class="hero"><span class="hero-label">' + (b.est ? "Estimado" : "Monto") + '</span><span class="hero-n num">' + Mock.moneyHtml(b.amt) + '</span><span class="quiet">En junio: ' + Mock.money(JUN[b.n] || 0) + "</span></div></div>",
+        foot: '<button class="btn btn-primary lg block" id="pay">Marcar pagada</button>'
+      });
+      Mock.$("#pay", sh.el).addEventListener("click", function () {
+        sh.close("ok"); b.paid = 14; b.est = false; render();
+        Mock.toast(b.n + " pagada", { ok: true, undo: function () { b.paid = null; render(); } });
+      });
+    });
+  });
+</script>
+</body>
+</html>
