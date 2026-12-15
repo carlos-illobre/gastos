@@ -59,14 +59,16 @@
   .col-h:hover { background: var(--brand-soft); color: var(--brand-text); }
   .col-h .icon-s { width: 12px; height: 12px; opacity: .7; }
   .grid .add-c { width: 44px; }
+  .sync { display: inline-flex; align-items: center; gap: 6px; margin-right: var(--s2); }
+  .sync .icon-s { color: var(--success-text); }
 </style>
 </head>
 <body data-screen="home" data-title="Julio 2026">
 
 <template id="header-actions">
-  <button class="btn btn-primary" id="add" data-key="N"><i class="icon-s" data-icon="plus"></i>Cargar gasto</button>
-  <button hidden data-dots-item data-icon="file-spreadsheet" onclick="Mock.toast('Se bajó el historial en Excel', {ok: true})">Bajar en Excel</button>
-  <button hidden data-dots-item data-icon="upload" onclick="Mock.toast('Elegí tu planilla para importar')">Importar mi planilla</button>
+  <span class="sync quiet" title="Cada cambio se guarda en la Google Sheet «Gastos» de tu cuenta"><i class="icon-s" data-icon="cloud-upload"></i>Guardado en tu Google Sheet</span>
+    <button class="btn btn-primary" id="add" data-key="N"><i class="icon-s" data-icon="plus"></i>Cargar gasto</button>
+  <button hidden data-dots-item data-icon="external-link" onclick="Mock.toast('Se abre tu Google Sheet «Gastos» en otra pestaña', {icon: 'file-spreadsheet'})">Abrir mi Google Sheet</button>
   <button hidden data-dots-item data-icon="log-out" onclick="Mock.go('login')">Salir (usuario@gmail.com)</button>
 </template>
 
@@ -76,7 +78,7 @@
       <div class="board" id="board"></div>
 
       <div class="card months">
-        <div class="card-head"><h2 class="t-section">Historial por mes</h2><span class="quiet">Como tu planilla · tocá un mes para ver el detalle</span></div>
+        <div class="card-head"><h2 class="t-section">Historial por mes</h2><span class="quiet">Una columna por cuenta · tocá un mes para ver el detalle</span></div>
         <div class="table-wrap" id="months"></div>
         <div class="grid-foot quieter"><span><b>Negrita</b>: el gasto más grande del mes</span><span><i>Cursiva gris</i>: todavía sin pagar</span><span>Tocá el nombre de una columna para renombrarla, moverla o quitarla</span></div>
       </div>

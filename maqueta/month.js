@@ -32,7 +32,7 @@
   }
 
   function moves() {
-    if (!P) return '<span class="quiet">Es el primer mes de la planilla.</span>';
+    if (!P) return '<span class="quiet">Es el primer mes guardado.</span>';
     var ch = Object.keys(M.v).concat(Object.keys(P.v)).filter(function (n, i, a) { return a.indexOf(n) === i; })
       .map(function (n) { return { n: n, d: (M.v[n] || 0) - (P.v[n] || 0) }; })
       .sort(function (a, b) { return Math.abs(b.d) - Math.abs(a.d); }).slice(0, 5);

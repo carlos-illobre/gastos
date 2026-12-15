@@ -74,8 +74,8 @@ con su tipo (Artículo 3) junto con las desventajas que se aceptaron.
 
 ## Artículo 6 — Mínima carga manual de datos
 
-6.1. Se evita siempre que se pueda ingresar datos a mano. Se prefieren la **importación de la
-planilla** existente, la **lectura automática de facturas y avisos de pago** (PDF, fotos, correos),
+6.1. Se evita siempre que se pueda ingresar datos a mano. Se prefieren la **lectura automática de
+facturas y avisos de pago** (PDF, fotos, correos),
 la **repetición automática** de las cuentas que vuelven cada mes (con el monto del mes anterior como
 estimado) y la **generación automática de código** para leer formatos nuevos.
 6.2. Toda excepción debe estar **justificada explícitamente** en la especificación, indicando si es
@@ -126,6 +126,9 @@ anteriores): esa historia queda en git y, a nivel proceso, en `proceso-sdd/`.
 
 11.1. Los datos son **finanzas personales**. Solo puede entrar la cuenta de Google autorizada del
 responsable; cualquier otra cuenta ve un aviso y no accede a nada.
+11.1.1. Los datos se guardan y se leen **solo en una Google Sheet de la cuenta de Gmail con la que se
+entró** (ADR-0001). La aplicación no guarda copias de los datos en otro lugar ni importa o exporta
+archivos de Excel.
 11.2. Los montos, cuentas, números de cliente, facturas y correos reales **no se suben al
 repositorio** ni se usan como datos de prueba sin aprobación explícita del responsable. Los datos de
 prueba son inventados y verosímiles.

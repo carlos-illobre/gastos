@@ -1,0 +1,8 @@
+# Bitácora del proceso
+
+- **Inicio.** El responsable pidió ver una imagen de la pantalla antes de desarrollar. Se hizo una
+  maqueta antes del análisis; el responsable cambió la organización (tablero arriba, grilla por mes
+  abajo, gráfico al costado) y pidió reutilizar los componentes y la constitución de otro proyecto.
+- **Paso a SDD.** El responsable pidió seguir SDD y que el agente pregunte como analista funcional.
+  Se escribió la especificación con lo dicho hasta ahí (tipos propuestos, a confirmar) y una primera
+  ronda de preguntas. La maqueta queda como borrador hasta cerrar el análisis.

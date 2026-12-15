@@ -26,6 +26,8 @@
   .moves { display: grid; gap: var(--s3); }
   .mv { display: flex; align-items: center; gap: var(--s3); }
   .mv .grow { flex: 1; min-width: 0; }
+  .sync { display: inline-flex; align-items: center; gap: 6px; margin-right: var(--s2); }
+  .sync .icon-s { color: var(--success-text); }
 </style>
 </head>
 <body class="phone data-screen="month" data-section="home" data-back="Inicio|home" data-title="Junio 2026">
@@ -35,7 +37,7 @@
 </script>
 
 <template id="header-actions">
-  <button hidden data-dots-item data-icon="file-spreadsheet" onclick="Mock.toast('Se bajó el mes en Excel', {ok: true})">Bajar en Excel</button>
+  <button hidden data-dots-item data-icon="external-link" onclick="Mock.toast('Se abre tu Google Sheet «Gastos» en otra pestaña', {icon: 'file-spreadsheet'})">Abrir mi Google Sheet</button>
 </template>
 
 <main id="screen">

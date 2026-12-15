@@ -61,11 +61,13 @@
   .grid .add-c { width: 44px; }
   #screen > .stack { display: grid; grid-template-columns: minmax(0, 1fr); }
   #screen > .stack > * { min-width: 0; }
+  .sync { display: inline-flex; align-items: center; gap: 6px; margin-right: var(--s2); }
+  .sync .icon-s { color: var(--success-text); }
 </style>
 </head>
 <body class="phone" data-screen="home" data-title="Julio">
 <template id="header-actions">
-  <button hidden data-dots-item data-icon="file-spreadsheet" onclick="Mock.toast('Se bajó el historial en Excel', {ok: true})">Bajar en Excel</button>
+  <button hidden data-dots-item data-icon="external-link" onclick="Mock.toast('Se abre tu Google Sheet «Gastos» en otra pestaña', {icon: 'file-spreadsheet'})">Abrir mi Google Sheet</button>
   <button hidden data-dots-item data-icon="log-out" onclick="Mock.go('login')">Salir</button>
 </template>
 <main id="screen">
