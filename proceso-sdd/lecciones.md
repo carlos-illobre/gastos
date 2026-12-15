@@ -9,3 +9,5 @@
   ejemplo para un lector): anotarlo como tarea de esa etapa.
 - Al reutilizar la constitución de otro proyecto, separar las reglas del proceso (se heredan) de las
   del producto (no se heredan).
+- Cuando una pregunta parece menor, decir junto con ella para qué se hace (qué mejora o decisión
+  habilita): el responsable lo valora y responde mejor.

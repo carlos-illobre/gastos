@@ -14,3 +14,5 @@
   desarrollo, no sus reglas de negocio: se quitaron y se renumeró. También cuestionó dos preguntas
   («¿para qué querés saber eso?»): el detalle que pedía el analista correspondía a la construcción, no
   al análisis.
+- **Tercera ronda.** El responsable aclaró que una pregunta que había cuestionado era válida: le
+  interesaba saber si había una mejora detrás. Las respuestas cerraron casi todo el análisis.
