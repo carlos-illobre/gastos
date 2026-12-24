@@ -1,6 +1,6 @@
 # ADR-0004 — CSS: tokens, temas, CSS Modules y animaciones
 
-- **Estado:** propuesto (diseño arquitectónico de UI). Base: ADR-0007 y ADR-0014 de Ferrebress.
+- **Estado:** propuesto (diseño arquitectónico de UI). Base: ADR-0007 y ADR-0014 de ferreteria.
 - **Requerimientos relacionados:** RNF-03, RF-PA-08 (animación de la alerta).
 
 ## Decisión
@@ -22,4 +22,4 @@
 | CSS-in-JS | Estilos junto al componente | Cuesta memoria y CPU en cada dibujo |
 
 ## Consecuencias
-- Es lo mismo que Ferrebress: el CSS de los componentes copiados funciona sin cambios.
+- Es lo mismo que ferreteria: el CSS de los componentes copiados funciona sin cambios.

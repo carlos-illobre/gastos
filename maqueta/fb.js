@@ -408,7 +408,7 @@
   }
   document.addEventListener("mock:ready", function () {
     if (!document.body.classList.contains("phone")) tips();
-    countUp(); /* Gastos: sin el celular conectado, el reporte ni el ojo de Ferrebress */
+    countUp(); /* Gastos: sin el celular conectado, el reporte ni el ojo de ferreteria */
     /* El sol y la luna: en la cabecera, a la derecha del botón de reportar (computadora) */
     var th = document.querySelector(".sidebar [data-theme-toggle]"), acts = document.querySelector(".header .actions");
     if (th && acts) { acts.appendChild(th); th.classList.add("fb-head-theme"); }

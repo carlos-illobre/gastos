@@ -5,11 +5,11 @@
 > propuesta del analista. Nada se da por aceptado sin respuesta (Constitución, art. 4).
 > Los IDs no se reutilizan (último usado: Q-54).
 
-- **Q-53.** Los componentes de Ferrebress (tablero, gráfico, tablas, temas, marco, ingreso con
+- **Q-53.** Los componentes de ferreteria (tablero, gráfico, tablas, temas, marco, ingreso con
   Google), ¿se **copian** a Gastos o se **comparten** como un paquete entre los dos proyectos?
   (Propuesta: copiarlos, ADR-0003). *Para qué:* compartirlos hace que un arreglo llegue a los dos, pero
-  obliga a cambiar y publicar desde el repositorio de Ferrebress, y un cambio pedido para Gastos puede
-  romper Ferrebress. Copiados, cada uno cambia el suyo sin riesgo para el otro.
+  obliga a cambiar y publicar desde el repositorio de ferreteria, y un cambio pedido para Gastos puede
+  romper ferreteria. Copiados, cada uno cambia el suyo sin riesgo para el otro.
 - **Q-54.** ¿Dónde se publica la aplicación para que la revises navegando? (Propuesta: Cloudflare
   Pages, gratis, con una versión por rama y el repositorio sigue privado; hay que crear una cuenta y
   conectarla al repositorio). Otras opciones: GitHub Pages pagando GitHub Pro (unos US$ 4 por mes),

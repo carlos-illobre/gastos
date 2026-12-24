@@ -14,7 +14,7 @@ vencimiento de cada pago tienen que salir de ahí (RF-CO-01).
   indica su tarjeta (RF-PA-03).
 - **Un lector (parser) por tipo de factura** (cuerpo del correo o PDF adjunto) que devuelve importe y
   vencimiento. Se arma con un correo real de ese tipo al construirlo, generado con IA como los parsers de
-  Ferrebress (su ADR-0005).
+  ferreteria (su ADR-0005).
 
 ## Consecuencias
 - En modo prueba, Google pide volver a entrar cada 7 días y solo pueden entrar las cuentas agregadas a

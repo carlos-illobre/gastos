@@ -1,10 +1,10 @@
 # ADR-0007 — Verificación contra la maqueta, revisión automática y publicación
 
-- **Estado:** propuesto (diseño arquitectónico de UI). Base: ADR-0010 y ADR-0011 de Ferrebress.
+- **Estado:** propuesto (diseño arquitectónico de UI). Base: ADR-0010 y ADR-0011 de ferreteria.
 - **Requerimientos relacionados:** Constitución 2.1.2 y 10.7; RNF-05.
 
 ## Decisión
-1. **Comparación visual provisoria:** el script de Ferrebress (`tools/mockup-diff/`, Playwright)
+1. **Comparación visual provisoria:** el script de ferreteria (`tools/mockup-diff/`, Playwright)
    abre la pantalla de la aplicación y la de la maqueta en el mismo caso, claro y oscuro, a
    1366 × 768, y las compara píxel por píxel. Tolerancia: diferencia de color ≤ 2 por canal. En
    desarrollo, `?case=<id>` elige el mock (el mismo nombre de caso que el panel «Estados»). El

@@ -9,5 +9,5 @@
 - **RNF-06** `[OK]` En el **celular**, el menú va **abajo, con íconos** (Inicio, Planilla,
   Configuración, Salir), en lugar de opciones en la cabecera.
 - **RNF-03** `[OK]` Modo claro y oscuro, y la paleta de colores elegible, como la maqueta.
-- **RNF-04** `[OK]` Se reutiliza todo lo posible de Ferrebress (Constitución, art. 11).
+- **RNF-04** `[OK]` Se reutiliza todo lo posible de ferreteria (Constitución, art. 11).
 - **RNF-05** `[OK]` Costo cero o casi cero para funcionar.

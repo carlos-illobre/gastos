@@ -1,18 +1,19 @@
 # ADR-0005 — Estructura de `src/` y regla de dependencias
 
-- **Estado:** propuesto (diseño arquitectónico de UI). Base: ADR-0008 y ADR-0012 de Ferrebress.
+- **Estado:** propuesto (diseño arquitectónico de UI). Base: ADR-0008 y ADR-0012 de ferreteria.
 - **Requerimientos relacionados:** CU-01 a CU-09; Constitución art. 10.
 
 ## Contexto
 El código se organiza por caso de uso (10.3) y lo reutilizable queda separado de lo propio (10.8).
-Gastos no tiene servidor propio: más adelante, la aplicación hablará directo con las API de Google
-(ADR-0001, ADR-0002); esa parte la decide la arquitectura general. Hoy todo son datos de prueba.
+Gastos **no tiene base de datos ni servidor propio**: los datos se guardan y se leen en la Google
+Sheet de la cuenta (ADR-0001) y las facturas se leen de Gmail (ADR-0002), directo desde el navegador;
+la forma de conectarse la decide la arquitectura general. Hoy todo son datos de prueba.
 
 ## Decisión
 ```
 src/
   frontend/          lo que corre en el navegador (raíz de Vite)
-    lib/             reutilizable: no conoce Gastos (copiado de Ferrebress, ADR-0003)
+    lib/             reutilizable: no conoce Gastos (copiado de ferreteria, ADR-0003)
       ui/ theme/ format/ motion/ storage/ router/ dev/
     app/             marco: rutas, cabecera y menú, sesión, preferencias
     domain/          piezas del negocio que usan dos o más funcionalidades, con sus mocks
@@ -42,7 +43,7 @@ src/
 - La lectura del correo y los lectores de facturas (CU-04 a CU-06) y la carga inicial (CU-09) no
   tienen pantalla propia: en esta etapa el tablero muestra su resultado con mocks. Su lugar en `src/`
   lo decide la arquitectura general.
-- Convenciones fijas en `src/CONVENTIONS.md` (10.6), adaptadas de Ferrebress, con el glosario
+- Convenciones fijas en `src/CONVENTIONS.md` (10.6), adaptadas de ferreteria, con el glosario
   (Cuenta → `account`, Pago → `payment`, Mes → `month`, Tablero → `board`, Lo pagado → `paid`,
   Recargo → `surcharge`, Descuento → `discount`, Medio recomendado → `suggestedMethod`).
 

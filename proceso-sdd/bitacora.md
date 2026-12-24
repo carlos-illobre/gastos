@@ -29,4 +29,7 @@
   lo que quiere es ver la mayor cantidad de columnas. Se agregó además una grilla más angosta.
 - **Cierre de UI/UX.** El responsable dio por cerrada la maqueta (Q-52): la de computadora pasa a ser
   la fuente de verdad visual. Empieza el diseño arquitectónico de UI: ADR-0003 a 0007, adaptados de los
-  de Ferrebress, en estado propuesto. El responsable pidió una pausa en medio y después retomó.
+  de ferreteria, en estado propuesto. El responsable pidió una pausa en medio y después retomó.
+- **Nombre de la base y sin base de datos.** El responsable pidió nombrar como base al proyecto
+  ferreteria (no por el nombre de su producto) y aclaró que no hace falta base de datos: los datos van
+  en Google Sheets. Se cambió en la constitución y los ADR, y se quitó la palabra «backend».

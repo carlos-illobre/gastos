@@ -5,7 +5,7 @@
 > proyecto debe leerla antes de empezar. Solo se modifica con aprobación explícita del responsable
 > del proyecto, mediante un branch propio.
 >
-> Adaptada de la constitución de Ferrebress (`carlos-illobre/ferreteria`, `docs/constitucion.md`):
+> Adaptada de la constitución del proyecto ferreteria (`carlos-illobre/ferreteria`, `docs/constitucion.md`):
 > se toma **solo lo referido al proceso de desarrollo**. Las reglas del producto (qué hace la
 > aplicación) viven en la especificación (`docs/vision.md`, `docs/requerimientos/`), no acá.
 
@@ -22,11 +22,13 @@ para poder trazarlo del requerimiento al código y a la prueba.
 
 2.1. Orden de las fases: **análisis** (rol Business Analyst) → **casos de uso** → **UI/UX**
 (maquetas) → **diseño arquitectónico de UI** → **planificación** → **construcción del frontend**.
-Las fases siguientes (arquitectura general, backend) se definen al terminar estas.
-2.1.1. El **diseño arquitectónico de UI** asume que no hay backend y que todos los datos son mocks.
+Las fases siguientes (arquitectura general y conexión con Google Sheets y Gmail) se definen al
+terminar estas. **No hay base de datos ni servidor propio:** los datos se guardan y se leen en la
+Google Sheet de cada cuenta (RF-DA-01, ADR-0001).
+2.1.1. El **diseño arquitectónico de UI** asume que todavía no hay conexión con Google y que todos los datos son mocks.
 Decide tecnologías, estructura de carpetas, organización del código y buenas prácticas para
 construir la interfaz que reproduzca la maqueta de computadora al 100 %. **Se parte de la biblioteca
-de componentes de Ferrebress** (Artículo 11) y solo se construye lo que no exista ahí.
+de componentes de ferreteria** (Artículo 11) y solo se construye lo que no exista ahí.
 2.1.2. La **construcción del frontend** solo hace componentes y pantallas con datos de prueba.
 Ningún componente se da por terminado si no es idéntico a la maqueta de computadora.
 2.1.3. Desde el cierre de las maquetas, la **maqueta de computadora es la fuente de verdad visual**:
@@ -90,7 +92,7 @@ sin branch ni PR.
 cambio toca requisitos o lineamientos, esa parte sigue el flujo de 6.2–6.4.
 6.7. Cuando una tarea agrega una **librería nueva**, el agente revisa su **licencia** y le informa al
 responsable las condiciones que imponga; el responsable decide. Si la tarea no agrega librerías, no
-hace falta la revisión. Lo de terceros (incluido lo tomado de Ferrebress) queda listado en
+hace falta la revisión. Lo de terceros (incluido lo tomado de ferreteria) queda listado en
 `TERCEROS.md`.
 
 ## Artículo 7 — Registro del proceso
@@ -114,7 +116,7 @@ personales de terceros.
 
 ## Artículo 10 — Código orientado a agentes
 
-10.1. Rige para **todo el código** del proyecto: frontend, backend, scripts y pruebas. El código lo
+10.1. Rige para **todo el código** del proyecto: aplicación, scripts y pruebas. El código lo
 escriben y lo leen principalmente agentes de IA: debe poder entenderse y cambiarse leyendo pocos
 archivos y gastando pocos tokens.
 10.2. **KISS y YAGNI:** se construye lo que hace falta hoy, de la forma más simple.
@@ -135,12 +137,12 @@ prueba quedan separados del código y de las reglas.
 responsable siguen en castellano. Los comentarios explican solo el porqué, y cada pantalla o caso
 de uso cita su identificador (1.3).
 
-## Artículo 11 — Reutilización de Ferrebress
+## Artículo 11 — Reutilización de ferreteria
 
 11.1. Antes de construir un componente, una regla de estilo o una herramienta, se busca en
-Ferrebress (`carlos-illobre/ferreteria`): biblioteca `src/frontend/lib/` (tablero, gráfico de
+el proyecto ferreteria (`carlos-illobre/ferreteria`): biblioteca `src/frontend/lib/` (tablero, gráfico de
 barras, tablas, tarjetas, temas), marco de la aplicación, ingreso con Google, maqueta y sus
 herramientas de verificación. Si existe, se reutiliza; si hay que cambiarlo, se cambia lo mínimo.
 11.2. Lo que se copie conserva su licencia (0BSD) y se anota en `TERCEROS.md` con su origen.
 11.3. Lo propio de la ferretería (productos, proveedores, cámara, códigos de barras, marca
-Ferrebress) **no** se copia.
+de la ferretería) **no** se copia.

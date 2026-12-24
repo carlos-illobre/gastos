@@ -3,7 +3,7 @@
 Aplicación web personal para llevar las cuentas que se pagan cada mes: qué está pendiente, qué
 venció, qué se pagó, el historial mes a mes y los gastos más grandes.
 
-Se desarrolla con **SDD (Spec-Driven Development)**, adaptado de Ferrebress
+Se desarrolla con **SDD (Spec-Driven Development)**, adaptado de ferreteria
 (`carlos-illobre/ferreteria`): la especificación en `docs/` es la fuente de verdad. Las reglas del
 proyecto están en la [**Constitución**](docs/constitucion.md).
 

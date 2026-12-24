@@ -1,6 +1,6 @@
 # ADR-0006 — Un componente para celular y computadora
 
-- **Estado:** propuesto (diseño arquitectónico de UI). Base: ADR-0009 de Ferrebress.
+- **Estado:** propuesto (diseño arquitectónico de UI). Base: ADR-0009 de ferreteria.
 - **Requerimientos relacionados:** RNF-01, RNF-02, RNF-06; Constitución 2.1.3.
 
 ## Decisión
