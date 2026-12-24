@@ -27,3 +27,6 @@
 - **Configuración y menú del celular.** El responsable pidió una pantalla de Configuración (el nombre
   de la planilla), el menú abajo con íconos en el celular, y aclaró que el panel plegable era un medio:
   lo que quiere es ver la mayor cantidad de columnas. Se agregó además una grilla más angosta.
+- **Cierre de UI/UX.** El responsable dio por cerrada la maqueta (Q-52): la de computadora pasa a ser
+  la fuente de verdad visual. Empieza el diseño arquitectónico de UI: ADR-0003 a 0007, adaptados de los
+  de Ferrebress, en estado propuesto. El responsable pidió una pausa en medio y después retomó.
