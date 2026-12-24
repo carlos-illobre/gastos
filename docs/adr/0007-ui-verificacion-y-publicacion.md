@@ -11,8 +11,16 @@
    resultado va en cada PR. Se borra con la maqueta cuando se aprueben los componentes.
 2. **Revisión automática en cada PR:** una acción de GitHub corre lint (con los límites del art.
    10.7), tipos, formato (Prettier), build y tamaño del paquete. Si algo falla, el PR queda en rojo.
-3. **Publicación para revisar:** cada rama se publica navegable, para revisarla como la maqueta.
-   Dónde, ver Q-54: el repositorio es privado y GitHub Pages en repositorios privados es pago.
+3. **Publicación en GitHub Pages** (decisión del responsable, Q-54): cada push publica la
+   aplicación navegable con la acción de GitHub de ferreteria (`frontend-pages.yml`), al lado de la
+   maqueta: la maqueta en la raíz, `main` en `app/` y cada rama en `ramas/<rama>/`. Así se revisa
+   navegando y se compara con la maqueta en el navegador. Al recargar una pantalla interna se vuelve
+   a la misma pantalla (el `404.html` de ferreteria).
+   - El repositorio es **privado**: GitHub Pages en un repositorio privado necesita una cuenta paga
+     (GitHub Pro, unos US$ 4 por mes); con la cuenta gratis hay que hacer público el repositorio.
+     El responsable activa Pages en *Settings → Pages* (origen: la rama `gh-pages`).
+   - Lo publicado lo puede ver cualquiera que tenga el link, aunque el repositorio sea privado: solo
+     se publican la maqueta y la aplicación con datos inventados (Constitución 9.2).
 
 ## Alternativas consideradas
 | Alternativa | Pros | Contras |

@@ -20,7 +20,7 @@ sobre la misma maqueta (el mismo kit), escrita para que la lean y cambien agente
   el marco (`app/frame`, sin menú lateral) y el botón de Google del ingreso. No se copia lo propio de
   la ferretería (cámara, productos, proveedores, marca). Cada copia se anota en `TERCEROS.md` con el
   commit de origen.
-- **Copia, no paquete compartido** (ver Q-53): cada proyecto evoluciona su copia.
+- **Copia, no paquete compartido** (decisión del responsable, Q-53): cada proyecto evoluciona su copia.
 - Presupuesto: primera carga (marco + entrada) **< 60 KB gzip** de JS, como ferreteria.
 
 ## Alternativas consideradas

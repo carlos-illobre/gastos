@@ -33,3 +33,6 @@
 - **Nombre de la base y sin base de datos.** El responsable pidió nombrar como base al proyecto
   ferreteria (no por el nombre de su producto) y aclaró que no hace falta base de datos: los datos van
   en Google Sheets. Se cambió en la constitución y los ADR, y se quitó la palabra «backend».
+- **Copia y publicación.** El responsable eligió copiar los componentes de ferreteria (Q-53) y
+  publicar en GitHub Pages (Q-54). Se avisó que, con el repositorio privado, Pages necesita una cuenta
+  paga.
